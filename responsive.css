@@ -1,0 +1,40 @@
+/* Extra responsive rules: index.html ke baad load hoti hai */
+
+/* Laptop / tablet: menu button (hamburger) */
+@media (max-width:1280px){
+  .navbar{position:relative;}
+  .nav-toggle{display:flex;align-items:center;gap:10px;width:100%;padding:13px 18px;background:#fff;border:none;cursor:pointer;font:700 14px 'DM Sans',sans-serif;color:var(--navy);}
+  .nav-burger{display:block;width:22px;height:12px;border-top:3px solid var(--navy);border-bottom:3px solid var(--navy);}
+  .nav-inner{display:none;padding:0;overflow:visible;}
+  .navbar.open .nav-inner{display:block;max-height:75vh;overflow-y:auto;}
+  .nav-list{flex-direction:column;align-items:stretch;width:100%;}
+  .nav-list>li{width:100%;border-bottom:1px solid #eef2ff;}
+  .nav-list>li>a{padding:14px 18px;font-size:14.5px;justify-content:space-between;border-bottom:none;margin-bottom:0;}
+  .nav-list>li:hover .dropdown{display:none;}
+  .nav-list>li.sub-open .dropdown{display:block;}
+  .nav-list .dropdown{position:static;box-shadow:none;border:none;border-radius:0;background:#f6f8ff;}
+  .nav-list .dropdown-sub{position:static;display:block;box-shadow:none;border:none;margin:0;}
+  .nav-list>li.nav-achv{padding:8px 14px;}
+  .nav-list>li.nav-achv>a{justify-content:center;}
+  .nav-list>li>a.nav-wip-btn{margin:8px 14px;justify-content:center;}
+  .tagline-main{font-size:clamp(21px,3vw,34px);}
+}
+
+/* Tablet */
+@media (min-width:769px) and (max-width:1100px){
+  .leader-cards-row{grid-template-columns:repeat(3,1fr);}
+  .explore-grid{grid-template-columns:repeat(2,1fr);}
+  .exp-card.featured{grid-row:auto;}
+  .exp-card.featured .exp-img{height:160px;min-height:0;flex:none;}
+  .footer-inner{grid-template-columns:repeat(2,1fr);gap:30px;}
+  .hero{height:520px;}
+  .slide.fit::after{background-size:contain;}
+  .slide-tagline{font-size:30px;}
+  .leader-inner,.explore-inner,.prog-section-inner,.dyd-intro-inner{padding:0 24px;}
+  .dyd-strip-wrap{margin:0 -24px;width:calc(100% + 48px);}
+}
+
+/* Chhoti height wale laptop */
+@media (min-width:769px) and (max-height:800px){
+  .hero{height:75vh;min-height:420px;}
+}

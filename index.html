@@ -1045,7 +1045,7 @@ img{max-width:100%;}
   .tagline-main{animation:none;}
 }
 </style>
-</head>
+<link rel="stylesheet" href="responsive.css"/></head>
 <body>
 <!-- INNOVATHON 2.0 POPUP (v2) -->
 <div class="ivp-overlay" id="ivpOverlay">
@@ -2986,7 +2986,7 @@ document.querySelector('.ivp-closed-msg').addEventListener('click',function(){
     const o=nav.classList.toggle('open');
     btn.setAttribute('aria-expanded',o);
   });
-  const mobile=()=>window.matchMedia('(max-width:768px)').matches;
+  const mobile=()=>window.matchMedia('(max-width:1280px)').matches;
   document.querySelectorAll('.nav-list>li').forEach(li=>{
     const a=li.querySelector(':scope>a');
     if(!a||!li.querySelector(':scope>.dropdown'))return;
