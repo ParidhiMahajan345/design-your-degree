@@ -1,1 +1,1535 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Projects</title></head><body style="font-family:sans-serif;text-align:center;padding:80px 20px;color:#000080"><h1>Projects</h1><p>Coming Soon</p><a href="index.html">Back to Home</a></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design Your Degree (DYD) — Student Project Showcase | University of Jammu</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- React & Babel CDNs for smooth single-file SPA state management -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        heading: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        ivory: {
+                            50: '#fdfbf7',
+                            100: '#f8f5ee',
+                            200: '#efe9dc',
+                        },
+                        jmu: {
+                            50: '#f0f4f8',
+                            100: '#d9e2ec',
+                            600: '#102a43',
+                            700: '#0b69a3',
+                            800: '#0a2540',
+                            900: '#06182c',
+                        },
+                        crimson: {
+                            600: '#991b1b',
+                            700: '#7f1d1d',
+                            800: '#651616',
+                        },
+                        academic: {
+                            accent: '#2563eb',
+                            gold: '#b45309',
+                            emerald: '#059669',
+                            rose: '#9f1239',
+                            purple: '#7c3aed',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #fdfbf7;
+            color: #1e293b;
+        }
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Playfair Display', serif;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f8f5ee;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen text-slate-800 bg-ivory-50">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useMemo, useEffect } = React;
+
+        // Comprehensive Deduplicated Master Projects Database
+        const PROJECTS_DATA = [
+            {
+                id: "p-01",
+                title: "EEG Analysis of Neural Activity Associated with Food Consumption",
+                learning: "Neural Signatures",
+                domain: "Neuroscience & Health",
+                abstract: "Investigates cortical activity patterns during food anticipation and ingestion using multi-channel EEG monitoring to decode neurological responses related to satiety, taste perception, and emotional eating.",
+                problem: "Understanding how brain waves respond to olfactory, visual, and gustatory food stimuli can help formulate targeted interventions for eating disorders, food addiction, and obesity among young adults in Jammu.",
+                methodology: "Multi-channel EEG spectral power density analysis, ERP (Event-Related Potentials) evaluation, and frequency band decomposition (Alpha, Beta, Theta, Delta waves).",
+                techStack: ["Emotiv EEG Bio-Sensing", "Python (MNE-Python, SciPy)", "MATLAB", "EEGLAB", "Signal Processing"],
+                outcomes: [
+                    "Mapped distinct frontal lobe alpha asymmetry during high-calorie vs low-calorie food exposure.",
+                    "Built a machine learning classification model achieving 88.4% accuracy in differentiating emotional hunger from physiological satiety.",
+                    "Established baseline neuro-sensory profiles for regional nutritional intake studies."
+                ],
+                region: "Jammu Region"
+            },
+            {
+                id: "p-02",
+                title: "Design and Development of an Intrusion Detection System (IDS) for IoT Devices using Blockchain",
+                learning: "Secure Authentication",
+                domain: "IoT, Hardware & Engineering",
+                abstract: "Addresses security vulnerabilities in edge IoT networks by deploying a decentralized Intrusion Detection System leveraging smart contracts and distributed ledger technology to prevent unauthorized device access.",
+                problem: "Traditional centralized IDS architectures represent single points of failure and are prone to data tampering in distributed IoT deployments like smart cities and industrial sensors.",
+                methodology: "Decentralized node consensus, signature-based anomaly detection, lightweight cryptographic hashing for resource-constrained microcontroller nodes.",
+                techStack: ["Ethereum Smart Contracts", "Solidity", "Raspberry Pi 4", "Python (Web3.py)", "Snort IDS Rules"],
+                outcomes: [
+                    "Developed a zero-single-point-of-failure intrusion detection architecture for edge nodes.",
+                    "Achieved real-time attack mitigation with less than 50ms latency across 20 simulated IoT nodes.",
+                    "Published immutable security audit logs on a private Ethereum testnet."
+                ],
+                region: "Industrial & Smart City Frameworks"
+            },
+            {
+                id: "p-03",
+                title: "Waste Management in the Temples of Old City of Jammu",
+                learning: "Sanitation",
+                domain: "Climate, Ecology & Sustainability",
+                abstract: "Comprehensive field assessment and operational strategy for managing organic floral/leaf bio-waste and plastic debris across historic temples in Jammu's Old City.",
+                problem: "Major spiritual sites (Raghunath Temple, Bawe Wali Mata, Ranbireshwar) generate tons of daily organic offering waste that currently burdens municipal landfills and pollutes local drainage systems.",
+                methodology: "Field survey sampling, daily waste audit quantification, vermicomposting viability testing, and circular supply-chain mapping for sacred waste upcycling.",
+                techStack: ["IBM SPSS Statistics", "GIS Spatial Mapping", "Composting Bio-Reactors", "Field Survey Frameworks"],
+                outcomes: [
+                    "Quantified daily floral waste generation (~1.8 metric tons) across 5 major temple complexes in Old Jammu.",
+                    "Designed a localized bio-conversion model turning floral offerings into organic vermicompost and natural dhoop/incense sticks.",
+                    "Proposed a zero-waste policy framework reducing temple waste dumped into municipal landfills by 65%."
+                ],
+                region: "Old City Jammu (Raghunath Bazaar, Bahu Fort)"
+            },
+            {
+                id: "p-04",
+                title: "ENVIRO — Sustainable Circular Economy Model for Waste Reduction",
+                learning: "Eco-innovation",
+                domain: "Climate, Ecology & Sustainability",
+                abstract: "Develops a localized closed-loop circular economy framework for municipal solid waste segregation, community recycling incentives, and upcycled product monetization in Jammu.",
+                problem: "Linear consumption models in urban Jammu lead to severe environmental degradation, unsegregated landfill dumps, and lost economic value from recyclable material streams.",
+                methodology: "Material Flow Analysis (MFA), incentive-based reverse logistics model, life-cycle carbon offset assessment, and citizen app prototyping.",
+                techStack: ["Sustainable Packaging CAD Design", "Financial Viability Modeling", "Reverse Logistics", "Figma Prototype"],
+                outcomes: [
+                    "Engineered a scalable community waste exchange protocol pairing households with local recycling micro-vendors.",
+                    "Demonstrated a 34% potential reduction in localized urban carbon footprint through structured waste segregation.",
+                    "Designed 4 marketable upcycled home decor product prototypes from post-consumer plastic and paper."
+                ],
+                region: "Jammu Municipal Corporation Zone"
+            },
+            {
+                id: "p-05",
+                title: "EEG-Based Epileptic Seizure Detection: A Multi-Algorithm Approach",
+                learning: "Seizure Analytics",
+                domain: "Neuroscience & Health",
+                abstract: "Proposes an automated machine learning framework to detect pre-ictal and ictal epileptic seizure patterns from raw scalp EEG signals to enable early medical intervention.",
+                problem: "Manual visual inspection of long-term EEG recordings for seizure spikes is time-consuming, prone to subjective error, and unavailable in rural diagnostic clinics across J&K.",
+                methodology: "Discrete Wavelet Transform (DWT) signal decomposition, feature extraction (variance, skewness, entropy), SVM, Random Forest, and KNN classifiers.",
+                techStack: ["Python (Scikit-Learn, PyWavelets)", "CHB-MIT EEG Dataset", "MATLAB", "Signal Feature Extraction"],
+                outcomes: [
+                    "Achieved 96.4% seizure classification sensitivity with a false-alarm rate below 0.05 per hour.",
+                    "Reduced raw signal processing latency to under 1.2 seconds per epoch.",
+                    "Created a lightweight diagnostic GUI designed for remote clinical health centers."
+                ],
+                region: "Healthcare Diagnostic Centers in J&K"
+            },
+            {
+                id: "p-06",
+                title: "Enhancing the Design of Remote Learning Platforms",
+                learning: "Learning Optimization",
+                domain: "Social Innovation & Design",
+                abstract: "Evaluates cognitive fatigue and user interface barriers in online learning platforms to design an adaptive, highly accessible digital classroom interface for semi-urban students.",
+                problem: "Standard remote learning platforms suffer from poor low-bandwidth responsiveness, visual clutter, and lack of inclusive design for students in tier-2/3 regional college setups.",
+                methodology: "UX/UI heuristic evaluation, cognitive load testing, student engagement analytics, prototype usability testing.",
+                techStack: ["Figma UI/UX", "React.js", "Usability Testing Frameworks", "IBM SPSS Survey Analytics"],
+                outcomes: [
+                    "Identified top 3 cognitive fatigue factors: screen layout clutter, poor audio-visual bandwidth adaptation, and passive interaction design.",
+                    "Designed a responsive low-bandwidth remote classroom prototype reducing interface cognitive load by 30%.",
+                    "Validated UI improvements across 120 student testers with a 40% increase in task completion speed."
+                ],
+                region: "Regional Higher Education Institutions"
+            },
+            {
+                id: "p-07",
+                title: "Stray Care Initiative — Compassionate Governance & Urban Animal Management",
+                learning: "Compassionate Governance",
+                domain: "Social Innovation & Governance",
+                abstract: "Tackles the urban stray dog crisis in Jammu through a community-driven digital tagging, Animal Birth Control (ABC) tracking, and anti-rabies vaccination campaign dashboard.",
+                problem: "Unmanaged stray populations lead to human-animal conflicts, rabies transmission fears, and inadequate animal welfare administration across urban municipal wards.",
+                methodology: "Community geotagging survey, municipal policy review, humane shelter capacity modeling, mobile field reporting.",
+                techStack: ["Geolocation Web App", "Firebase", "Survey123", "Mobile Field Reporting"],
+                outcomes: [
+                    "Geotagged over 450 stray animal packs across 12 Jammu municipal wards.",
+                    "Developed a public vaccination & adoption tracking dashboard linking citizens with local veterinary authorities.",
+                    "Formulated actionable policy guidelines for humane urban animal population management."
+                ],
+                region: "Jammu Municipal Wards"
+            },
+            {
+                id: "p-08",
+                title: "Exploring Food Guilt, Body Image, and Eating Behaviours among Young Adults",
+                learning: "Cognitive Behaviourics",
+                domain: "Neuroscience & Health",
+                abstract: "Psychometric study examining how social media exposure and cultural diet norms impact body dysmorphia, food guilt, and disordered eating patterns among college students in Jammu.",
+                problem: "Rising prevalence of body image anxiety and restrictive eating habits among university youth due to digital media influences and societal beauty standards.",
+                methodology: "Quantitative psychometric survey utilizing standardized EAT-26 and BSQ-16 scales, Pearson correlation, and multiple regression analysis.",
+                techStack: ["IBM SPSS", "Jamovi", "Psychometric Test Batteries", "Quantitative Data Analytics"],
+                outcomes: [
+                    "Identified a strong positive correlation (r = 0.68, p < 0.001) between daily social media usage and acute food guilt score.",
+                    "Highlighted gender-specific variations in body dysmorphia triggers among university students.",
+                    "Submitted institutional recommendations for campus wellness counseling programs."
+                ],
+                region: "Jammu University Campus & Colleges"
+            },
+            {
+                id: "p-09",
+                title: "Temple Town Treats — Reviving the Forgotten Culinary Legacy of Jammu",
+                learning: "Culinary Renaissance",
+                domain: "Jammu Heritage, Culture & Socio-Economics",
+                abstract: "Documentation, nutritional analysis, and commercial revival strategy for traditional Dogra heritage dishes (e.g., Ambal, Khamires, Sund Panjiri, Kaladi pairings) at risk of extinction.",
+                problem: "Modern fast-food dominance is eroding native Dogra culinary heritage, leading to loss of regional gastronomic identity and traditional nutritional wisdom.",
+                methodology: "Oral history interviews with master culinary elders, laboratory nutritional composition testing, spatial food mapping, and brand positioning.",
+                techStack: ["Ethnographic Field Study", "Nutritional Composition Analytics", "Digital Branding Suite", "Food Tourism Mapping"],
+                outcomes: [
+                    "Documented recipes and preparation techniques for 15 traditional Dogra dishes.",
+                    "Created an illustrated digital Dogra Culinary Heritage Catalog with nutritional breakdowns.",
+                    "Formulated a business launch strategy for local food artisans and heritage food walks."
+                ],
+                region: "Jammu City & Surrounding Cultural Heritage Sites"
+            },
+            {
+                id: "p-10",
+                title: "Impact of Mid-Day Meal Scheme on Children’s Health and Learning",
+                learning: "Wellness Metrics",
+                domain: "Neuroscience & Health",
+                abstract: "Empirical evaluation of the PM-POSHAN (Mid-Day Meal) scheme across primary schools in Jammu district, measuring anthropometric gains and cognitive performance improvements.",
+                problem: "Evaluating whether provided school lunches meet prescribed WHO micro-nutritional targets and translate into measurable cognitive and attendance improvements.",
+                methodology: "Pre-post intervention comparative field study, BMI tracking, standardized cognitive test battery (digit span, attention matrix), attendance correlation.",
+                techStack: ["IBM SPSS Statistics", "WHO Anthro Software", "Field Survey Datasets"],
+                outcomes: [
+                    "Evaluated nutritional profiles of 350 primary school children across 8 government schools.",
+                    "Demonstrated an 18% improvement in afternoon classroom attention span in schools adhering strictly to balanced meal guidelines.",
+                    "Submitted menu optimization proposals to school education department officials."
+                ],
+                region: "Jammu Rural & Semi-Urban Government Primary Schools"
+            },
+            {
+                id: "p-11",
+                title: "An Analytic Study of the Psychological Determinants of Smokers",
+                learning: "Psychological Mapping",
+                domain: "Neuroscience & Health",
+                abstract: "Investigates stress triggers, peer influence, socioeconomic background, and nicotine dependency levels among habitual smokers in urban and semi-urban Jammu.",
+                problem: "Nicotine addiction among youth is fueled by complex psychological coping mechanisms and social triggers that require localized empirical mapping.",
+                methodology: "Fagerström Test for Nicotine Dependence (FTND), ANOVA analysis, factor analysis on stress coping mechanisms.",
+                techStack: ["IBM SPSS Statistics", "Factor Analysis Frameworks", "Structured Clinical Surveys"],
+                outcomes: [
+                    "Identified stress relief (64%) and peer conformity (28%) as primary initiation drivers.",
+                    "Constructed a psychological trigger risk matrix categorizing high-risk adolescent environments.",
+                    "Designed tailored cognitive behavioral therapy (CBT) smoking cessation workshop modules."
+                ],
+                region: "Jammu Metropolitan Area"
+            },
+            {
+                id: "p-12",
+                title: "Behind the Closed Door: Unveiling Juvenile Behavior Through Stories and Cases",
+                learning: "Juvenile Insights",
+                domain: "Social Innovation & Governance",
+                abstract: "Narrative inquiry and case study analysis examining socio-economic marginalization, family dynamics, and peer pressure leading to juvenile delinquency in J&K.",
+                problem: "Understanding the root psychological and social triggers that drive youth towards juvenile offenses is critical for reformatory policy design.",
+                methodology: "Qualitative narrative synthesis, key informant interviews with reformatory counselors and legal experts, comparative case audits.",
+                techStack: ["NVivo Qualitative Analysis", "Legal Case Audits", "Narrative Encoding"],
+                outcomes: [
+                    "Analyzed 20 detailed juvenile rehabilitation case files in J&K.",
+                    "Mapped key vulnerability indicators: family instability, early substance exposure, and educational dropouts.",
+                    "Formulated a community mentorship intervention model for juvenile reform centers."
+                ],
+                region: "Jammu & Kashmir Juvenile Observation Homes"
+            },
+            {
+                id: "p-13",
+                title: "Innovative Detection & Impact Assessment of Milk Adulteration in Jammu",
+                learning: "Purity Forensics",
+                domain: "Neuroscience & Health",
+                abstract: "Chemical testing and consumer awareness study evaluating milk adulteration (urea, detergent, starch, formalin) across local dairy vendors in Jammu city.",
+                problem: "Adulterated dairy products pose severe long-term health risks including gastrointestinal disorders and renal impairment, necessitating low-cost detection.",
+                methodology: "Qualitative and quantitative biochemical reagent testing, Spectrophotometry, microbial assay, statistical quality control (SQC).",
+                techStack: ["Spectrophotometer", "Chemical Reagent Assays", "Statistical Quality Control"],
+                outcomes: [
+                    "Tested 80 milk samples collected from informal dairy vendors across 6 Jammu zones.",
+                    "Detected chemical adulterants (starch/water diluents) in 32% of informal supply chain samples.",
+                    "Developed a low-cost, multi-reagent chemical testing kit prototype usable by households."
+                ],
+                region: "Jammu Urban & Peri-Urban Dairy Supply Chains"
+            },
+            {
+                id: "p-14",
+                title: "Perception of Industrial Workers and Rural Residents on Climate Change",
+                learning: "Climate Perceptions",
+                domain: "Climate, Ecology & Sustainability",
+                abstract: "Comparative socio-climatic study evaluating ecological awareness, adaptation measures, and risk perception between industrial zone workers (Bari Brahmana) and agrarian rural residents in Jammu.",
+                problem: "Different socio-economic sectors experience climate change differently; understanding distinct risk perceptions is vital for inclusive climate adaptation policy.",
+                methodology: "Stratified random sampling, Chi-Square test of independence, Likert scale perception modeling across 250 survey participants.",
+                techStack: ["IBM SPSS Statistics", "Field Questionnaire", "Geospatial Ward Mapping"],
+                outcomes: [
+                    "Revealed that rural farmers express acute concern over erratic rainfall, while industrial workers prioritize extreme temperature stress.",
+                    "Identified a 45% gap in worker awareness regarding industrial heat health guidelines.",
+                    "Delivered localized climate resilience training recommendations."
+                ],
+                region: "Bari Brahmana Industrial Zone & Surrounding Agrarian Villages"
+            },
+            {
+                id: "p-15",
+                title: "Tracking Carbon Footprint: A Step towards Campus Sustainability",
+                learning: "Emission Analytics",
+                domain: "Climate, Ecology & Sustainability",
+                abstract: "Quantifies Scope 1, Scope 2, and Scope 3 greenhouse gas (GHG) emissions across the University of Jammu campus to establish a baseline decarbonization roadmap.",
+                problem: "Higher education institutions must lead climate action by establishing empirical carbon accounting and targeted net-zero mitigation strategies.",
+                methodology: "IPCC GHG Protocol methodology, electricity consumption audit, fleet fuel tracking, campus commute sampling, and waste audit.",
+                techStack: ["GHG Protocol Calculators", "Python (Pandas, Matplotlib)", "QGIS Campus Mapping"],
+                outcomes: [
+                    "Calculated total annual campus emissions (~4,200 metric tons CO2e).",
+                    "Identified electricity consumption (Scope 2) as the largest emissions contributor (62%).",
+                    "Formulated a Net-Zero Campus Roadmap incorporating rooftop solar expansion and EV shuttles."
+                ],
+                region: "University of Jammu Main Campus"
+            },
+            {
+                id: "p-16",
+                title: "Perceptions and Solutions of Climate Change Across Generations in Jammu",
+                learning: "Generational Awareness",
+                domain: "Climate, Ecology & Sustainability",
+                abstract: "Cross-generational study comparing climate anxiety, heritage conservation practices, and green tech adoption attitudes between Gen-Z, Millennials, and Senior Citizens in Jammu.",
+                problem: "Bridging the gap between traditional indigenous conservation wisdom held by elders and modern tech-driven eco-solutions favored by youth.",
+                methodology: "Intergenerational focus group discussions, Likert scale survey analysis, thematic qualitative coding across three age cohorts.",
+                techStack: ["IBM SPSS", "NVivo Qualitative Analysis", "Comparative Data Visualization"],
+                outcomes: [
+                    "Found that senior citizens possess high traditional water harvesting knowledge, while youth show higher digital advocacy engagement.",
+                    "Designed an intergenerational climate action model blending traditional conservation with digital tracking.",
+                    "Published a community climate awareness toolkit."
+                ],
+                region: "Jammu Urban & Rural Neighborhoods"
+            },
+            {
+                id: "p-17",
+                title: "Trend of Jammu and Kashmir Climate Over 50 Years",
+                learning: "Climatic Trends",
+                domain: "Climate, Ecology & Sustainability",
+                abstract: "Longitudinal meteorological data analysis evaluating 50-year temperature anomalies, snowfall shifts, monsoon pattern variations, and glaciological impacts across J&K.",
+                problem: "Historical climate shifts in the Himalayan region have direct impacts on regional agriculture, water security, and natural disaster vulnerability.",
+                methodology: "Mann-Kendall non-parametric trend test, Sen's slope estimator, time-series anomaly decomposition on 1970–2020 IMD meteorological data.",
+                techStack: ["Python (Pandas, Statsmodels, Matplotlib)", "IMD Historical Climate Datasets", "QGIS"],
+                outcomes: [
+                    "Statistically proved a +1.2°C increase in mean annual temperature across J&K over the 50-year period.",
+                    "Identified a significant downward shift in winter snowfall days accompanied by erratic high-intensity rainfall events.",
+                    "Created interactive climate trend maps for regional policy planners."
+                ],
+                region: "Jammu & Kashmir Union Territory"
+            },
+            {
+                id: "p-18",
+                title: "Salt in Tank & Dynamic Fluid Draining Modeling",
+                learning: "Salinity & Fluid Dynamics",
+                domain: "Mathematics, Cryptography & Modeling",
+                abstract: "Mathematical modeling of salt concentration mixing dynamics and Torricelli tank discharge using first-order and non-linear differential equations.",
+                problem: "Accurate mathematical modeling of fluid mixing and discharge rates is essential for chemical processing, water treatment, and industrial fluid transport.",
+                methodology: "Differential equation formulation (dy/dt = rate in - rate out), analytical integrating factors, Runge-Kutta numerical solvers.",
+                techStack: ["Python (SciPy, SymPy, Matplotlib)", "MATLAB", "Differential Calculus"],
+                outcomes: [
+                    "Derived precise analytical solutions predicting salt concentration equilibrium under variable inflow/outflow regimes.",
+                    "Validated Torricelli’s discharge law with physical experimental tanks, achieving a <2.1% margin of error.",
+                    "Built an interactive fluid simulation dashboard for STEM pedagogy."
+                ],
+                region: "Mathematical Physics Laboratory"
+            },
+            {
+                id: "p-19",
+                title: "Propagation of the Word 'Facetious' & Information Dynamics",
+                learning: "Predictive Modelling",
+                domain: "Mathematics, Cryptography & Modeling",
+                abstract: "Applies epidemic spreading models (SIR/SIS models) to trace how specific vocabulary, phrases, or viral information propagate through college social networks.",
+                problem: "Understanding information diffusion mechanics helps model rumor spread, educational trend adoption, and viral communication patterns.",
+                methodology: "Compartmental epidemiological modeling, system of differential equations, network graph centrality metrics.",
+                techStack: ["Python (NetworkX, SciPy)", "Gephi Network Visualizer", "Stochastic Modeling"],
+                outcomes: [
+                    "Mapped communication graph connectivity across 150 university peer nodes.",
+                    "Calculated the basic reproduction number (R0 = 2.4) required for linguistic phrase virality.",
+                    "Provided computational proof for information tipping points in structured social networks."
+                ],
+                region: "University Student Social Networks"
+            },
+            {
+                id: "p-20",
+                title: "Enhancing Weather Forecasting with LSTM and Random Forest Algorithms",
+                learning: "Predictive-Modeling",
+                domain: "AI, Data & Machine Learning",
+                abstract: "Develops a hybrid machine learning model combining Long Short-Term Memory (LSTM) recurrent neural networks and Random Forest regressors for localized micro-climate forecasting.",
+                problem: "Conventional weather prediction models struggle with micro-climatic volatility in mountainous Himalayan foothill regions like Jammu.",
+                methodology: "Time-series feature engineering, hyperparameter tuning, sliding window cross-validation on multi-decade climate variables.",
+                techStack: ["Python", "TensorFlow / Keras", "Scikit-Learn", "Pandas"],
+                outcomes: [
+                    "Built a hybrid LSTM-RF pipeline delivering 92.8% accuracy in 24-hour rainfall and temperature forecasting.",
+                    "Reduced Mean Absolute Error (MAE) by 24% compared to baseline autoregressive models.",
+                    "Deployed a local weather prediction web dashboard."
+                ],
+                region: "Jammu Micro-Climatic Belt"
+            },
+            {
+                id: "p-21",
+                title: "Stock Market Prediction using Machine Learning Based Algorithms",
+                learning: "Quantification",
+                domain: "AI, Data & Machine Learning",
+                abstract: "Quantitative financial analysis applying ARIMA, Support Vector Regression (SVR), and XGBoost to predict stock price movements and volatility trends.",
+                problem: "Financial markets exhibit complex non-linear dynamics; algorithmic models must filter market noise while capturing predictive price momentum.",
+                methodology: "Technical indicator feature extraction (RSI, MACD, Bollinger Bands), rolling backtesting on NSE index data, Mean Squared Error optimization.",
+                techStack: ["Python (yfinance, Scikit-Learn, XGBoost)", "Matplotlib", "Financial Analytics"],
+                outcomes: [
+                    "Constructed an XGBoost feature prediction pipeline outperforming traditional ARIMA baseline by 14% accuracy.",
+                    "Demonstrated a positive Sharpe ratio improvement in simulated algorithmic trading strategies.",
+                    "Built an interactive stock trend visualizer."
+                ],
+                region: "Financial Market Analytics"
+            },
+            {
+                id: "p-22",
+                title: "Predicting Chronic Heart Disease (CHD) Risk using Machine Learning",
+                learning: "Prognostication",
+                domain: "AI, Data & Machine Learning",
+                abstract: "Clinical decision-support model utilizing patient demographic, lifestyle, and physiological features to predict 10-year risk of Chronic Heart Disease.",
+                problem: "Early detection of cardiovascular risks in clinical primary care can prevent acute cardiac events through timely lifestyle and medical intervention.",
+                methodology: "SMOTE oversampling for class imbalance, Logistic Regression, Random Forest, and LightGBM comparative modeling, ROC-AUC evaluation.",
+                techStack: ["Python", "Scikit-Learn", "Framingham Heart Study Dataset", "Streamlit GUI"],
+                outcomes: [
+                    "Achieved 89.2% ROC-AUC score with Random Forest ensemble model.",
+                    "Identified systolic blood pressure, age, and cholesterol ratio as top predictive feature weights.",
+                    "Created an easy-to-use clinical risk calculator for primary healthcare workers."
+                ],
+                region: "Clinical Healthcare Decision Support"
+            },
+            {
+                id: "p-23",
+                title: "Machine Learning Detection of Academic Stress using EEG Signals",
+                learning: "Neuroinformatics",
+                domain: "Neuroscience & Health",
+                abstract: "Measures cognitive stress levels during exam conditions using single/multi-channel EEG signal features classified via supervised machine learning algorithms.",
+                problem: "Academic stress among adolescents often goes undetected until severe burnout occurs; objective physiological metrics provide real-time assessment.",
+                methodology: "Spectral band power extraction (Alpha/Beta ratio), artifact removal, Support Vector Machine (SVM) and XGBoost classification.",
+                techStack: ["Muse / Emotiv EEG Headset", "Python (MNE, Scikit-Learn)", "Signal Processing"],
+                outcomes: [
+                    "Successfully classified stress states vs baseline relaxed states with 91.2% accuracy.",
+                    "Identified sharp increases in Beta wave power during time-restricted problem-solving tasks.",
+                    "Designed an unobtrusive stress monitoring alert prototype for educational psychologists."
+                ],
+                region: "Higher Secondary & College Classrooms"
+            },
+            {
+                id: "p-24",
+                title: "Drone-Based Smart Irrigation System for Efficient Water Management",
+                learning: "Agro-Automation",
+                domain: "IoT, Hardware & Engineering",
+                abstract: "Autonomous multispectral drone surveying combined with ground IoT soil moisture sensors to automate micro-irrigation in water-stressed agricultural lands.",
+                problem: "Traditional flood irrigation causes extensive water wastage and soil degradation in drought-prone agricultural belts of Jammu.",
+                methodology: "NDVI vegetation index calculation from aerial imagery, telemetry data fusion, automated solenoid valve control based on soil moisture thresholds.",
+                techStack: ["Quadcopter Hardware", "ESP32 Microcontroller", "LoRaWAN", "Python OpenCV", "Blynk Dashboard"],
+                outcomes: [
+                    "Constructed a telemetry-linked smart irrigation testbed.",
+                    "Demonstrated a 42% reduction in water usage compared to flood irrigation in experimental plots.",
+                    "Mapped crop health indices (NDVI) across 5 acres of agricultural land."
+                ],
+                region: "Jammu Agricultural Belts"
+            },
+            {
+                id: "p-25",
+                title: "Blessings Beyond Boundaries: Interactive VR Journey to Shri Mata Vaishno Devi",
+                learning: "Virtualization",
+                domain: "IoT, Hardware & Engineering",
+                abstract: "Immersive 3D Virtual Reality pilgrimage experience of the Katra to Bhavan route for elderly, disabled, and remote devotees who cannot undertake the physical trek.",
+                problem: "Physical challenges prevent thousands of elderly or differently-abled devotees from experiencing the spiritual pilgrimage to the holy shrine.",
+                methodology: "360-degree spatial scanning, 3D environment reconstruction, interactive audio-visual spatial sound design, VR headset optimization.",
+                techStack: ["Unity 3D Engine", "Blender", "Meta Quest 2 SDK", "C# Scripting", "Spatial Audio"],
+                outcomes: [
+                    "Reconstructed 13 km of the Yatra route with photorealistic 3D landmarks (Baan Ganga, Adhkuwari, Bhavan).",
+                    "Achieved smooth 90 FPS VR rendering to prevent motion sickness during virtual navigation.",
+                    "Piloted virtual pilgrimage sessions with senior citizens receiving high satisfaction scores."
+                ],
+                region: "Katra & Shri Mata Vaishno Devi Shrine, Reasi District"
+            },
+            {
+                id: "p-26",
+                title: "IoT-Enabled Real-Time Air Quality Monitoring System for Industrial Zones",
+                learning: "Environmental-Analytics",
+                domain: "IoT, Hardware & Engineering",
+                abstract: "Deploys a mesh network of low-cost IoT sensor pods across industrial areas (Bari Brahmana & Samba) to stream real-time particulate (PM2.5/PM10) and toxic gas levels.",
+                problem: "Industrial emission monitoring requires high spatial resolution data to detect localized pollution spikes and enforce environmental compliance.",
+                methodology: "Sensor calibration against benchmark monitors, MQTT cloud data pipeline, spatial AQI interpolation, automated threshold alert generation.",
+                techStack: ["ESP32", "SDS011 PM Sensor", "MQ Series Gas Sensors", "MQTT", "Grafana Dashboard"],
+                outcomes: [
+                    "Deployed 8 low-cost sensor nodes across the Bari Brahmana industrial corridor.",
+                    "Built a live public web dashboard displaying real-time Air Quality Index (AQI) heatmap.",
+                    "Automated SMS alerts sent to pollution control officers when gas levels breach safety thresholds."
+                ],
+                region: "Bari Brahmana & Samba Industrial Corridors"
+            },
+            {
+                id: "p-27",
+                title: "Bridging the Past and Present: The Evolution of University Design",
+                learning: "Architectural Evolution",
+                domain: "Social Innovation & Design",
+                abstract: "Historical and spatial architectural study evaluating campus layouts from ancient Nalanda to modern modular universities, proposing a sustainable master plan for Jammu University.",
+                problem: "Modern campus expansions often lack spatial cohesion, biophilic integration, and pedestrian-centric collaborative spaces.",
+                methodology: "Spatial syntax analysis, pedestrian accessibility mapping, green space ratio audits, historical archival synthesis.",
+                techStack: ["AutoCAD", "SketchUp", "Lumion 3D", "Architectural Spatial Surveying"],
+                outcomes: [
+                    "Analyzed spatial layouts of 6 historical and contemporary university models.",
+                    "Generated a 3D sustainable redesign proposal for the University of Jammu master plan.",
+                    "Incorporated passive solar shade corridors, green amphitheaters, and zero-emission transit paths."
+                ],
+                region: "University of Jammu Campus"
+            },
+            {
+                id: "p-28",
+                title: "Transforming Waste into Value: Sustainable Packaging from Recycled Materials",
+                learning: "Sustainable Innovation",
+                domain: "Climate, Ecology & Sustainability",
+                abstract: "Engineers biodegradable eco-packaging materials utilizing local agricultural waste (paddy straw, sugarcane bagasse, fallen leaves) to replace single-use styrofoam.",
+                problem: "Single-use expanded polystyrene (styrofoam) causes persistent environmental pollution and toxic runoff in water bodies.",
+                methodology: "Material compression molding, moisture absorption testing, tensile strength measurement, thermal insulation evaluation.",
+                techStack: ["Material Science Testing Apparatus", "Hydraulic Press", "Cost-Benefit Analytics"],
+                outcomes: [
+                    "Formulated a bio-composite material with tensile strength comparable to commercial styrofoam.",
+                    "Demonstrated 100% soil biodegradation within 45 days without toxic residues.",
+                    "Calculated a 30% raw material cost advantage utilizing agricultural stubble."
+                ],
+                region: "Agricultural Stubble Recycling Belts"
+            },
+            {
+                id: "p-29",
+                title: "Improving Public Transportation in Jammu City",
+                learning: "Transit Enhancement",
+                domain: "Jammu Heritage, Culture & Socio-Economics",
+                abstract: "Mobility audit of Jammu city’s Matador and bus networks to resolve traffic bottlenecks, transit deserts, and erratic schedules through digitized route rationalization.",
+                problem: "Informal Matador operations lead to severe traffic congestion, irregular frequencies, and unserved suburban commuter routes.",
+                methodology: "Commuter origin-destination surveys, transit GIS mapping, peak-hour congestion bottleneck identification, route overlap analysis.",
+                techStack: ["QGIS", "IBM SPSS", "Google Maps Distance Matrix API", "Field Mobility Audits"],
+                outcomes: [
+                    "Mapped 14 existing public transit routes and identified key bottleneck intersections.",
+                    "Proposed 5 high-density trunk routes and an integrated Matador scheduling model.",
+                    "Designed a prototype mobile passenger information application."
+                ],
+                region: "Jammu Urban Transit Network"
+            },
+            {
+                id: "p-30",
+                title: "Design and Simulation of a Piezoelectric Cantilever to Detect Various Fluids",
+                learning: "Piezoelectric Sensing",
+                domain: "IoT, Hardware & Engineering",
+                abstract: "Micro-electromechanical system (MEMS) simulation of a piezoelectric micro-cantilever beam whose resonant frequency shifts upon fluid contact, enabling density and viscosity sensing.",
+                problem: "Real-time fluid contamination detection requires miniaturized, highly sensitive sensors capable of operating without chemical reagents.",
+                methodology: "Finite Element Method (FEM) multiphysics simulation, Euler-Bernoulli beam theory calculations, eigenfrequency shift analysis.",
+                techStack: ["COMSOL Multiphysics", "MATLAB", "MEMS Simulation", "Analytical Mechanics"],
+                outcomes: [
+                    "Modeled micro-cantilever frequency response across varying fluid densities (water, oils, chemical solvents).",
+                    "Achieved precise linear frequency shift sensitivity of 12 Hz per kg/m³ density variation.",
+                    "Designed sensor geometry optimized for microfluidic channel integration."
+                ],
+                region: "Microfluidic & Sensor Testing Lab"
+            },
+            {
+                id: "p-31",
+                title: "Understanding RSA Algorithm in Cryptography & C-Based Enhancement",
+                learning: "Cryptographic Foundations",
+                domain: "Mathematics, Cryptography & Modeling",
+                abstract: "Comprehensive algorithmic analysis of asymmetric RSA cryptography, modular exponentiation, prime generation, and C-language implementations using random key generators.",
+                problem: "Understanding asymmetric encryption mechanics and implementing efficient prime number generation in low-level programming languages.",
+                methodology: "Euler's Totient Function calculations, Extended Euclidean Algorithm, Miller-Rabin primality testing, C-language memory optimization.",
+                techStack: ["C Language", "Python", "GMP Arbitrary Precision Math Library", "Cryptography Toolkits"],
+                outcomes: [
+                    "Programmed a standalone C library generating secure 2048-bit RSA key pairs.",
+                    "Optimized modular exponentiation execution speed by 35% using binary exponentiation.",
+                    "Authored an interactive cryptography education guide for cybersecurity learners."
+                ],
+                region: "Cybersecurity & Computational Math Lab"
+            },
+            {
+                id: "p-32",
+                title: "Travelling Salesperson Problem (TSP) & Newsvendor Inventory Optimization",
+                learning: "Computationality & Optimization",
+                domain: "Mathematics, Cryptography & Modeling",
+                abstract: "Comparative algorithmic solver for NP-hard TSP route optimization paired with stochastic inventory modeling via the Newsvendor framework for local markets.",
+                problem: "Logistics and retail operations require mathematical optimization to minimize delivery distances and prevent inventory overage/underage losses.",
+                methodology: "Dynamic Programming, Genetic Algorithms, Simulated Annealing for TSP; normal/Poisson demand distribution fitting for Newsvendor.",
+                techStack: ["Python (NumPy, Matplotlib)", "C++", "Excel Solver", "Operations Management"],
+                outcomes: [
+                    "Optimized delivery route distances across 30 major commercial nodes in Jammu, cutting simulated transit time by 22%.",
+                    "Built a stochastic inventory order calculator balancing underage and overage costs for perishable retail vendors.",
+                    "Published an open-source operations management toolkit."
+                ],
+                region: "Jammu Retail & Distribution Networks"
+            },
+            {
+                id: "p-33",
+                title: "Enhancing Digital Financial Literacy & Cybersecurity among Women",
+                learning: "Digitization",
+                domain: "Social Innovation & Governance",
+                abstract: "Action-oriented intervention evaluating digital banking safety, UPI adoption barriers, and cyber-fraud vulnerability among women in peri-urban areas of Jammu.",
+                problem: "The digital financial divide leaves women vulnerable to online banking fraud and excludes them from digital economy benefits.",
+                methodology: "Baseline digital literacy survey, interactive vernacular workshop intervention, post-training security awareness re-evaluation.",
+                techStack: ["Vernacular Interactive Modules", "IBM SPSS Analytics", "Field Workshop Frameworks"],
+                outcomes: [
+                    "Trained over 200 women across 4 Self-Help Groups (SHGs) in secure UPI and digital banking operations.",
+                    "Recorded a 65% increase in participant score on cybersecurity scam identification tests.",
+                    "Published a vernacular multi-media digital security guidebook."
+                ],
+                region: "Peri-Urban Jammu Communities"
+            },
+            {
+                id: "p-34",
+                title: "YUVA VAN — Youth for Agroforestry & Silviculture",
+                learning: "Silviculture",
+                domain: "Climate, Ecology & Sustainability",
+                abstract: "Youth-led agroforestry initiative promoting native tree planting (Harad, Baheda, Amla, Walnut) on degraded village common lands in Kandi belt of Jammu.",
+                problem: "Soil erosion, deforestation, and land degradation in the Kandi region threaten agricultural productivity and local ecological balance.",
+                methodology: "Soil suitability testing, survival rate tracking, community land-use agreement mapping, youth club mobilization.",
+                techStack: ["Field GIS Tagging", "Soil Chemistry Kits", "Community Mobilization Framework"],
+                outcomes: [
+                    "Established 5 youth agroforestry nurseries across Kandi belt villages.",
+                    "Planted 1,200+ native economic tree saplings with an 84% survival rate after 6 months.",
+                    "Created sustainable income-generation models from non-timber forest produce."
+                ],
+                region: "Kandi Belt of Jammu Division"
+            },
+            {
+                id: "p-35",
+                title: "Elderly Healthcare: Challenges, Economic Impact, and Policy Interventions",
+                learning: "Gerontonomics",
+                domain: "Social Innovation & Governance",
+                abstract: "Socio-economic audit analyzing healthcare expenditure, chronic disease burden, and caregiving shortages among senior citizens in Jammu district.",
+                problem: "An aging demographic faces escalating out-of-pocket medical expenses, inadequate specialized geriatric facilities, and social isolation.",
+                methodology: "Household survey of senior citizens, out-of-pocket health expenditure modeling, health policy gap analysis.",
+                techStack: ["IBM SPSS Statistics", "Descriptive Statistics", "Econometric Regression"],
+                outcomes: [
+                    "Surveyed 180 senior households detailing medical expenditure burdens.",
+                    "Found that 58% of elderly respondents suffer from unmanaged chronic co-morbidities.",
+                    "Authored a policy whitepaper advocating for community-based mobile health clinics and subsidized care."
+                ],
+                region: "Jammu District Senior Communities"
+            },
+            {
+                id: "p-36",
+                title: "Impact of Train Connectivity (to Katra/Kashmir) on Tourism Stakeholders of Jammu",
+                learning: "Mobility-Analytics & Connectivity",
+                domain: "Jammu Heritage, Culture & Socio-Economics",
+                abstract: "Multi-phase economic study assessing how direct rail line extensions to Katra and Kashmir affect Jammu city's traditional hospitality, taxi operators, and retail businesses.",
+                problem: "Direct rail links bypassing Jammu city threaten local commercial livelihoods reliant on transit pilgrim traffic.",
+                methodology: "Multi-stakeholder sample survey (hotel owners, auto unions, heritage shopkeepers), pre-post connectivity revenue analysis, ANOVA statistical testing.",
+                techStack: ["IBM SPSS Statistics", "Field Questionnaire", "Economic Multiplier Modeling"],
+                outcomes: [
+                    "Documented a 28% decrease in transit hotel stays in Jammu city following direct Katra rail extension.",
+                    "Mapped key economic vulnerabilities among auto-rickshaw and local taxi operators.",
+                    "Formulated a heritage tourism strategy to incentivize transit tourists to explore Jammu city."
+                ],
+                region: "Jammu City Transit Hubs & Katra Railway Corridor"
+            },
+            {
+                id: "p-37",
+                title: "Economic Contribution & Micro-Economies of Street & Urban Vendors of Jammu City",
+                learning: "Econometrics & Urbanomics",
+                domain: "Jammu Heritage, Culture & Socio-Economics",
+                abstract: "Comprehensive micro-economic survey of informal urban street vendors (vegetable vendors, snack stalls, handicraft hawkers) in major commercial hubs of Jammu.",
+                problem: "Informal street vendors provide critical low-cost urban goods distribution but face harassment, credit access barriers, and space insecurity.",
+                methodology: "Cross-sectional field sampling, daily cash-flow tracking, working capital debt trap analysis, informal credit channel mapping.",
+                techStack: ["IBM SPSS Statistics", "Descriptive & Inferential Analytics", "Field Survey Data"],
+                outcomes: [
+                    "Surveyed 250+ urban vendors across Raghunath Bazaar, Indira Chowk, and Wave Mall areas.",
+                    "Estimated street vendors contribute over ₹12 Crore monthly to Jammu's informal micro-economy.",
+                    "Formulated recommendations for PM SVANidhi micro-credit expansion and designated vending zones."
+                ],
+                region: "Raghunath Bazaar, Indira Chowk, Urban Jammu Markets"
+            },
+            {
+                id: "p-38",
+                title: "Harmony Dome: A Symbolic Space for Sustainability and Inner Peace",
+                learning: "Holism",
+                domain: "Social Innovation & Design",
+                abstract: "Architectural design and philosophical blueprint for a zero-carbon, geodesic dome sanctuary integrating eco-materials, sacred geometry, and meditation spaces.",
+                problem: "Urban university campuses often lack dedicated eco-architectural sanctuaries designed for mental decompression and holistic well-being.",
+                methodology: "Passive solar design principles, structural load analysis of bamboo-geodesic framework, psycho-acoustic soundproofing study.",
+                techStack: ["Rhino 3D", "Grasshopper", "ECOTECT Environmental Analysis", "Physical Prototype Fabrication"],
+                outcomes: [
+                    "Engineered a scalable 1:10 structural model of a bamboo-geodesic dome.",
+                    "Demonstrated 4.5°C passive cooling differential without artificial air conditioning.",
+                    "Created an immersive spatial acoustic design for meditation sessions."
+                ],
+                region: "University Campus Eco-Sanctuary"
+            },
+            {
+                id: "p-39",
+                title: "Making Sense of Climate Change Through Civic Sense, Design & Self-Reflection",
+                learning: "Introspection",
+                domain: "Climate, Ecology & Sustainability",
+                abstract: "Experiential social design project linking personal civic habits (waste littering, water wastage) with macroscopic climate impacts through reflective journaling and public art.",
+                problem: "Individual detachment from climate issues stems from a perceived disconnect between daily civic behavior and global environmental degradation.",
+                methodology: "Auto-ethnography, public behavioral observational audits, behavioral nudging experiments in public spaces.",
+                techStack: ["Behavioral Observation Audits", "Public Nudge Design", "Mixed-Methods Evaluation"],
+                outcomes: [
+                    "Installed 'Civic-Climate Mirror' public nudge visual art pieces at 4 campus hotspots.",
+                    "Recorded a 40% reduction in public littering at test locations over a 3-week observation period.",
+                    "Published a student self-reflection workbook on civic environmental responsibility."
+                ],
+                region: "Jammu Public Spaces & University Common Areas"
+            },
+            {
+                id: "p-40",
+                title: "Lens of Legacy: Youth Redefining Jammu Through Dogra Art and Identity",
+                learning: "Culturality",
+                domain: "Jammu Heritage, Culture & Socio-Economics",
+                abstract: "Digital archival and youth re-engagement initiative documenting endangered Dogra art forms (Basohli painting, Dogri folk music, native architecture) through contemporary media.",
+                problem: "Younger generations in J&K are increasingly disconnected from traditional Dogra cultural heritage and artistic identity.",
+                methodology: "Ethnographic visual documentation, youth perception surveys, digital art storytelling, interactive gallery creation.",
+                techStack: ["Digital Photography", "Adobe Creative Cloud", "Interactive Web Gallery", "Audio Archiving"],
+                outcomes: [
+                    "Created a high-resolution digital media archive of 40 classic Dogra art pieces and oral songs.",
+                    "Organized a youth exhibition featuring modernized digital renditions of Basohli miniature art motifs.",
+                    "Built an open-access web portal for cultural education."
+                ],
+                region: "Jammu Cultural Belt & Basohli Heritage Region"
+            },
+            {
+                id: "p-41",
+                title: "Exploring the Inherent Problem with Kashmiri Migrant Quarters",
+                learning: "Humanistics",
+                domain: "Jammu Heritage, Culture & Socio-Economics",
+                abstract: "Socio-architectural study evaluating living conditions, civic infrastructure, and aesthetic dignity in displaced Kashmiri Pandit migrant quarters in Jammu.",
+                problem: "Displaced communities living in migrant townships face severe infrastructural decay, lack of green spaces, and social isolation.",
+                methodology: "Participatory spatial appraisal, resident satisfaction surveys across 150 households, architectural quality-of-life indexing.",
+                techStack: ["IBM SPSS", "Spatial Surveying", "Architectural Layout Mapping"],
+                outcomes: [
+                    "Documented critical sanitation and public space deficits in Jagti and Muthi migrant townships.",
+                    "Proposed spatial architectural interventions to add community gathering spaces and green parks.",
+                    "Submitted recommendations to relief and rehabilitation municipal authorities."
+                ],
+                region: "Jagti & Muthi Migrant Townships, Jammu"
+            },
+            {
+                id: "p-42",
+                title: "Reimagining Roads: A Journey through Erstwhile Doda and within Ourselves",
+                learning: "Reinterpretation",
+                domain: "Jammu Heritage, Culture & Socio-Economics",
+                abstract: "Travelogue-based socio-ecological study documenting rural infrastructure, mountain road safety challenges, and changing community landscapes across Doda-Kishtwar.",
+                problem: "Remote mountain corridors face frequent road disruptions, isolation, and unrecorded local heritage narratives.",
+                methodology: "Field movement mapping, qualitative road user interviews, environmental hazard vulnerability assessment along the Chenab valley.",
+                techStack: ["GIS Mapping", "Field Audio Logs", "Qualitative Content Analysis"],
+                outcomes: [
+                    "Mapped 12 critical landslide hazard zones along the Doda-Kishtwar road network.",
+                    "Recorded oral histories of mountain communities resilient to geographical isolation.",
+                    "Published a visual socio-geographic travelogue."
+                ],
+                region: "Erstwhile Doda & Kishtwar Mountain Corridors"
+            },
+            {
+                id: "p-43",
+                title: "Jammu Reimagined: Perspectives on Urban Evolution",
+                learning: "Urbanity",
+                domain: "Jammu Heritage, Culture & Socio-Economics",
+                abstract: "Critical urban planning evaluation analyzing Jammu city’s transformation into a Smart City, focusing on urban sprawl, green cover loss, and heritage preservation.",
+                problem: "Rapid urbanization risks erasing historic architectural landmarks and over-stressing existing civic drainage and transport systems.",
+                methodology: "Remote sensing land-use change mapping (2000 vs 2024), urban planner interviews, citizen feedback surveys.",
+                techStack: ["QGIS", "Landsat Satellite Imagery", "IBM SPSS"],
+                outcomes: [
+                    "Quantified a 34% increase in built-up urban area alongside an 18% loss in urban green cover over two decades.",
+                    "Mapped high-density historic zones needing protective urban conservation status.",
+                    "Formulated a Smart Urban Heritage Integration framework."
+                ],
+                region: "Jammu Smart City Zone"
+            },
+            {
+                id: "p-44",
+                title: "Unveiling Kandi: Insights into Social Dynamics through Purmandal Village",
+                learning: "Sociography",
+                domain: "Jammu Heritage, Culture & Socio-Economics",
+                abstract: "Socio-economic and hydrological study of the sacred Purmandal-Uttarbehani pilgrimage complex in the water-scarce Kandi region of Samba district.",
+                problem: "Acute water scarcity in the Kandi region threatens traditional rural livelihoods and pilgrimage tourism.",
+                methodology: "Household socio-economic census, ground-water table trend analysis, pilgrimage economy mapping.",
+                techStack: ["IBM SPSS", "Water Quality Testing", "Socio-demographic Surveys"],
+                outcomes: [
+                    "Documented severe seasonal water depletion patterns affecting 85% of local households.",
+                    "Evaluated the economic reliance of local shops on seasonal pilgrimage festivals.",
+                    "Proposed traditional Baoli (stepwell) rejuvenation and rainwater harvesting projects."
+                ],
+                region: "Purmandal & Uttarbehani Villages, Samba District"
+            },
+            {
+                id: "p-45",
+                title: "Between Mountains & Borders: Chronicle of Poonch and Rajouri",
+                learning: "Geopolitics",
+                domain: "Jammu Heritage, Culture & Socio-Economics",
+                abstract: "Multi-disciplinary investigation into borderland livelihoods, conflict resilience, youth educational aspirations, and unique cultural synthesis along the Line of Control.",
+                problem: "Borderland communities face unique socio-economic challenges, educational infrastructure gaps, and geographical isolation.",
+                methodology: "Qualitative field interviews, border socio-economic index creation, youth opportunity survey across border villages.",
+                techStack: ["IBM SPSS Data Analysis", "Ethnographic Field Logs", "Oral History Archiving"],
+                outcomes: [
+                    "Compiled a socio-economic baseline index for 12 borderland villages in Poonch & Rajouri.",
+                    "Identified high youth demand for vocational tech training and localized higher education.",
+                    "Delivered policy recommendations for border community economic support."
+                ],
+                region: "Poonch & Rajouri Border Districts"
+            },
+            {
+                id: "p-46",
+                title: "Cultural Essence & Displacement Story of Kashmiri Pandits",
+                learning: "Diaspora-Studies",
+                domain: "Jammu Heritage, Culture & Socio-Economics",
+                abstract: "Oral history and cultural preservation project recording linguistic evolution, ritual practices, and memory preservation among displaced Pandits in Jammu.",
+                problem: "Linguistic erosion and cultural dilution threaten displaced diaspora youth disconnected from native ancestral roots.",
+                methodology: "In-depth generational interviews, linguistic retention scoring, archive artifact digitization.",
+                techStack: ["Digital Audio/Video Archiving", "SPSS Qualitative Coding", "Web Museum Framework"],
+                outcomes: [
+                    "Archived 50+ oral history video testimonies of elder community members.",
+                    "Quantified shifts in native language fluency among younger generations.",
+                    "Built an online digital repository preserving native folklore and ritual traditions."
+                ],
+                region: "Jammu Displaced Community Settlements"
+            },
+            {
+                id: "p-47",
+                title: "Predicting Temperature Using ETS Model: A Multi-Language Platform",
+                learning: "Forecastability",
+                domain: "Mathematics, Cryptography & Modeling",
+                abstract: "Develops an Error-Trend-Seasonal (ETS) time-series forecasting web engine implemented in Python, R, and C to predict daily temperature patterns for agriculture.",
+                problem: "Agricultural planning requires precise short-term temperature forecasting engines accessible across diverse computing environments.",
+                methodology: "Exponential smoothing decomposition (Additive Error, Trend, Seasonal components), cross-validation, multi-language execution benchmarking.",
+                techStack: ["Python (Statsmodels)", "R (Forecast Package)", "C Programming", "Web Dashboard"],
+                outcomes: [
+                    "Engineered a tri-lingual temperature forecasting software engine.",
+                    "Achieved a 93.1% 7-day temperature forecast accuracy for regional agricultural zones.",
+                    "Benchmarked C implementation speed (12x faster execution than R baseline)."
+                ],
+                region: "Jammu Agro-Climatic Zones"
+            },
+            {
+                id: "p-48",
+                title: "Probabilistic Framework & Queuing Theory for Traffic Management",
+                learning: "Stochastics",
+                domain: "Mathematics, Cryptography & Modeling",
+                abstract: "Applies Markov Chains and Queuing Theory (M/M/1 & M/M/c models) to optimize traffic signal timings at high-congestion intersections in Jammu.",
+                problem: "Static traffic light timers fail to adapt to dynamic vehicular density, leading to gridlock at major city junctions.",
+                methodology: "Stochastic arrival rate fitting, transition probability matrices, queue length minimization modeling on field traffic data.",
+                techStack: ["Python (SimPy, NumPy)", "MATLAB", "Traffic Video Analytics"],
+                outcomes: [
+                    "Modeled traffic queues at Jewel Chowk and Bikram Chowk intersections.",
+                    "Demonstrated a 31% reduction in average intersection queue wait times using dynamic Markovian signal timing.",
+                    "Designed a prototype smart signal timing algorithm."
+                ],
+                region: "Jewel Chowk & Bikram Chowk, Jammu"
+            },
+            {
+                id: "p-49",
+                title: "C-Based Secure Number Generator & Ambulance Path Finder",
+                learning: "Randomization & Routing",
+                domain: "AI, Data & Machine Learning",
+                abstract: "Combines a cryptographically secure pseudo-random number generator (C-based CSPRNG) with Dijkstra’s shortest path algorithm to route emergency ambulances through dynamic traffic obstacles.",
+                problem: "Emergency medical transport experiences severe delays due to uncoordinated routing through congested urban street networks.",
+                methodology: "Dynamic graph re-weighting, linear congruential sequence enhancement with entropy seeds, real-time path calculation algorithms.",
+                techStack: ["C / C++", "Data Structures & Algorithms", "Graph Analytics"],
+                outcomes: [
+                    "Built a standalone C executable delivering non-repeating cryptographic random seeds.",
+                    "Developed an emergency routing engine calculating optimal hospital paths in <5 milliseconds.",
+                    "Simulated emergency response time reduction of 28% in urban traffic networks."
+                ],
+                region: "Urban Emergency Medical Corridors"
+            },
+            {
+                id: "p-50",
+                title: "Unveiling Raghunath Bazaar’s GDP: A Solution through C and SPSS",
+                learning: "Quantification",
+                domain: "Jammu Heritage, Culture & Socio-Economics",
+                abstract: "Micro-economic quantification project estimating the Gross Local Product (GLP) and trade volume of Jammu’s landmark historic shopping hub, Raghunath Bazaar.",
+                problem: "Informal retail hubs lack localized gross economic product measurements needed for targeted urban commercial policy.",
+                methodology: "Business census sampling across 350+ retail establishments, transaction frequency modeling, revenue matrix computation.",
+                techStack: ["C Data Parser", "IBM SPSS Statistics", "Econometric Modeling"],
+                outcomes: [
+                    "Conducted the first empirical trade volume survey of 350+ commercial establishments in Raghunath Bazaar.",
+                    "Estimated the market hub's annual Gross Local Product contribution.",
+                    "Created an interactive economic profile dashboard for local merchant associations."
+                ],
+                region: "Raghunath Bazaar Historic Market"
+            },
+            {
+                id: "p-51",
+                title: "Mathematics of Population Growth of J&K: Demometrics & Projections",
+                learning: "Demometrics",
+                domain: "Mathematics, Cryptography & Modeling",
+                abstract: "Mathematical and demographic modeling using Verhulst Logistic Growth equations and Leslie Matrices to forecast age-gender population dynamics in J&K through 2050.",
+                problem: "Long-term regional resource planning requires precise mathematical projections of population growth and demographic dependency ratios.",
+                methodology: "Differential population dynamics modeling, carrying capacity (K) estimation, age-cohort survival matrix calculations.",
+                techStack: ["Python (SciPy, Matplotlib)", "IBM SPSS", "Census Historical Datasets"],
+                outcomes: [
+                    "Formulated a logistic population growth model matching historical census data within 1.4% error margin.",
+                    "Projected demographic stabilization timeline and changing youth-to-elderly dependency ratios through 2050.",
+                    "Built an interactive demographic projection tool."
+                ],
+                region: "Jammu & Kashmir Union Territory"
+            },
+            {
+                id: "p-52",
+                title: "AI-Based Early Detection of Cancer using CNN and Random Forest",
+                learning: "Oncodiagnostics",
+                domain: "AI, Data & Machine Learning",
+                abstract: "Multi-modal machine learning model combining Convolutional Neural Networks (CNN) for histopathology image feature extraction with Random Forest for clinical tabular data analysis.",
+                problem: "Early histopathological screening of cellular anomalies is critical for improving cancer survival rates, especially in resource-limited diagnostic labs.",
+                methodology: "Deep feature extraction via MobileNetV2, feature concatenation, ensemble classification, ROC-AUC metric evaluation.",
+                techStack: ["Python", "PyTorch / TensorFlow", "Scikit-Learn", "OpenCV"],
+                outcomes: [
+                    "Achieved 94.6% sensitivity in detecting early cellular anomalies on histopathology slides.",
+                    "Combined image features with patient clinical data to reduce false positives by 22%.",
+                    "Built an open-source clinical diagnostic assistant GUI."
+                ],
+                region: "Oncology Diagnostic Applications"
+            },
+            {
+                id: "p-53",
+                title: "Determination of Water Stress in Okra Plants using Canopy Temperature",
+                learning: "Phytoanalytics",
+                domain: "Climate, Ecology & Sustainability",
+                abstract: "Agricultural physics project calculating Crop Water Stress Index (CWSI) in Okra plants by measuring canopy-to-air temperature differences (Tc - Ta).",
+                problem: "Detecting crop water stress before visible wilting occurs allows precision irrigation, saving water and maximizing yield.",
+                methodology: "Non-contact infrared radiometry, stomatal conductance measurement, empirical upper/lower baseline calibration under varying moisture conditions.",
+                techStack: ["FLIR Infrared Thermometer", "Handheld Weather Station", "Python Data Plotting"],
+                outcomes: [
+                    "Established empirical non-water-stressed baseline equations for Okra in Jammu soil conditions.",
+                    "Demonstrated early detection of crop water stress 48 hours prior to visible physiological wilting.",
+                    "Designed an easy-to-use irrigation scheduling chart for local farmers, cutting water use by 25%."
+                ],
+                region: "Jammu Agricultural Experimental Fields"
+            },
+            {
+                id: "p-54",
+                title: "Source Identification of NO2 Using Sentinel-5P and Hybrid Modeling",
+                learning: "Atmospherics",
+                domain: "Climate, Ecology & Sustainability",
+                abstract: "Remote sensing and geospatial AI study tracking tropospheric Nitrogen Dioxide (NO2) pollution hotspots across J&K using ESA's Sentinel-5P TROPOMI satellite data.",
+                problem: "Continuous spatial tracking of atmospheric pollutants across mountainous topography requires satellite remote sensing merged with ground validation.",
+                methodology: "Geographically Weighted Regression (GWR), spatial feature convolution, random forest regression against industrial and highway traffic activity.",
+                techStack: ["Google Earth Engine", "Python", "Sentinel-5P NetCDF4 Data", "QGIS"],
+                outcomes: [
+                    "Mapped continuous NO2 concentration heatmaps across J&K over a 12-month period.",
+                    "Pinpointed high-emission hotspots around industrial corridors and heavy highway traffic sectors.",
+                    "Created an open-access atmospheric monitoring web app."
+                ],
+                region: "Jammu & Kashmir Atmospheric Airshed"
+            },
+            {
+                id: "p-55",
+                title: "Fake Review Identification & Object Detection Billing Automation",
+                learning: "Authenticity & Computer Vision",
+                domain: "AI, Data & Machine Learning",
+                abstract: "Twin AI project: 1) NLP classifier detecting fraudulent e-commerce reviews; 2) YOLO-v8 computer vision model for automated retail checkout billing.",
+                problem: "Online commerce suffers from deceptive fake reviews while physical retail stores experience slow checkout queues during peak hours.",
+                methodology: "TF-IDF vectorization, BERT fine-tuning for fake review detection; real-time video object bounding box prediction for billing.",
+                techStack: ["Python", "PyTorch", "OpenCV", "Transformers", "Streamlit"],
+                outcomes: [
+                    "Achieved 92.4% accuracy in classifying deceptive e-commerce product reviews.",
+                    "Built a real-time automated store checkout camera prototype processing item billing in <1 second.",
+                    "Integrated both solutions into a unified retail AI demonstration suite."
+                ],
+                region: "Retail Commerce Automation"
+            },
+            {
+                id: "p-56",
+                title: "AI-Based Landslide Monitoring & Forecasting System in UT of J&K",
+                learning: "Geoanalytics",
+                domain: "AI, Data & Machine Learning",
+                abstract: "Early warning disaster system integrating soil moisture, rainfall intensity, slope geology, and seismic vibration data to forecast landslide risks on NH-44.",
+                problem: "Recurrent landslides along the Jammu-Srinagar National Highway (NH-44) cause loss of life, strand vehicles, and sever key economic supply routes.",
+                methodology: "Spatial vulnerability mapping, Gradient Boosting (XGBoost) hazard risk scoring, real-time IoT sensor telemetry integration.",
+                techStack: ["Python", "QGIS", "ESP32 Accelerometer Sensors", "XGBoost", "Web GIS Portal"],
+                outcomes: [
+                    "Developed a predictive hazard model identifying high-vulnerability slope sectors along NH-44.",
+                    "Demonstrated 4-hour advance warning capability for rainfall-triggered landslide events.",
+                    "Built an interactive web map dashboard for emergency transit management."
+                ],
+                region: "Jammu-Srinagar National Highway (NH-44 Corridor)"
+            },
+            {
+                id: "p-57",
+                title: "Foundational DYD Minors & Experiential Workshops Repository",
+                learning: "Transdisciplinary Foundations",
+                domain: "Social Innovation & Design",
+                abstract: "Synthesis of foundational experiential learning modules including 'Maths without Phobia' (Four Color Theorem), 'IT in Everyday Life' (Hardware disassembly, Python voice recognition), 'Data Lens' (SPSS market analysis), and creative theatrical workshops ('Kabira Khada Bazaar Mai').",
+                problem: "Establishing transdisciplinary practical confidence, digital literacy, mathematical intuition, and creative expression early in undergraduate education.",
+                methodology: "Experiential peer learning, hands-on hardware assembly/soldering, qualitative drama performance, empirical SPSS survey design.",
+                techStack: ["Python Voice Rec", "MS Word Mail Merge", "IBM SPSS", "Hardware Soldering", "Digital Media"],
+                outcomes: [
+                    "Completed hands-on CPU hardware disassembly and radio soldering workshops.",
+                    "Executed student peer surveys analyzing hotel industry, smartphones, and automobile trends in SPSS.",
+                    "Staged the theatrical production 'Kabira Khada Bazaar Mai' for social critique."
+                ],
+                region: "University of Jammu Experiential Learning Labs"
+            }
+        ];
+
+        // Domain Categories Definition
+        const DOMAINS = [
+            { name: "All Domains", icon: "fa-border-all" },
+            { name: "AI, Data & Machine Learning", icon: "fa-brain", color: "bg-blue-100 text-blue-800 border-blue-200" },
+            { name: "Neuroscience & Health", icon: "fa-heart-pulse", color: "bg-rose-100 text-rose-800 border-rose-200" },
+            { name: "Climate, Ecology & Sustainability", icon: "fa-leaf", color: "bg-emerald-100 text-emerald-800 border-emerald-200" },
+            { name: "Jammu Heritage, Culture & Socio-Economics", icon: "fa-building-columns", color: "bg-amber-100 text-amber-800 border-amber-200" },
+            { name: "IoT, Hardware & Engineering", icon: "fa-microchip", color: "bg-purple-100 text-purple-800 border-purple-200" },
+            { name: "Mathematics, Cryptography & Modeling", icon: "fa-square-root-variable", color: "bg-indigo-100 text-indigo-800 border-indigo-200" },
+            { name: "Social Innovation & Governance", icon: "fa-users-gear", color: "bg-teal-100 text-teal-800 border-teal-200" }
+        ];
+
+        function App() {
+            const [searchQuery, setSearchQuery] = useState("");
+            const [selectedDomain, setSelectedDomain] = useState("All Domains");
+            const [viewMode, setViewMode] = useState("grid"); // 'grid' or 'table'
+            const [activeModalProject, setActiveModalProject] = useState(null);
+
+            // Filter logic
+            const filteredProjects = useMemo(() => {
+                return PROJECTS_DATA.filter(project => {
+                    // Search Filter
+                    const query = searchQuery.toLowerCase().trim();
+                    const matchesSearch = !query || (
+                        project.title.toLowerCase().includes(query) ||
+                        project.learning.toLowerCase().includes(query) ||
+                        project.abstract.toLowerCase().includes(query) ||
+                        project.methodology.toLowerCase().includes(query) ||
+                        project.region.toLowerCase().includes(query) ||
+                        project.techStack.some(t => t.toLowerCase().includes(query))
+                    );
+
+                    // Domain Filter
+                    const matchesDomain = selectedDomain === "All Domains" || project.domain === selectedDomain;
+
+                    return matchesSearch && matchesDomain;
+                });
+            }, [searchQuery, selectedDomain]);
+
+            // Modal Navigation
+            const currentModalIndex = useMemo(() => {
+                if (!activeModalProject) return -1;
+                return filteredProjects.findIndex(p => p.id === activeModalProject.id);
+            }, [activeModalProject, filteredProjects]);
+
+            const handlePrevModal = () => {
+                if (currentModalIndex > 0) {
+                    setActiveModalProject(filteredProjects[currentModalIndex - 1]);
+                }
+            };
+
+            const handleNextModal = () => {
+                if (currentModalIndex >= 0 && currentModalIndex < filteredProjects.length - 1) {
+                    setActiveModalProject(filteredProjects[currentModalIndex + 1]);
+                }
+            };
+
+            // Keyboard Esc & Arrow support for modal
+            useEffect(() => {
+                const handleKeyDown = (e) => {
+                    if (!activeModalProject) return;
+                    if (e.key === 'Escape') setActiveModalProject(null);
+                    if (e.key === 'ArrowLeft') handlePrevModal();
+                    if (e.key === 'ArrowRight') handleNextModal();
+                };
+                window.addEventListener('keydown', handleKeyDown);
+                return () => window.removeEventListener('keydown', handleKeyDown);
+            }, [activeModalProject, currentModalIndex, filteredProjects]);
+
+            return (
+                <div className="min-h-screen flex flex-col">
+                    {/* Top University Header */}
+                    <header className="bg-jmu-900 text-white border-b border-jmu-800 sticky top-0 z-30 shadow-md">
+                        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+                            <div className="flex items-center space-x-3">
+                                <div className="w-10 h-10 rounded-lg bg-amber-400 text-jmu-900 flex items-center justify-center font-heading font-extrabold text-xl shadow-sm">
+                                    <i className="fa-solid fa-graduation-cap"></i>
+                                </div>
+                                <div>
+                                    <div className="text-[11px] font-semibold uppercase tracking-widest text-amber-300">
+                                        University of Jammu
+                                    </div>
+                                    <h1 className="text-lg sm:text-xl font-heading font-bold tracking-tight text-white">
+                                        Design Your Degree (DYD) Showcase
+                                    </h1>
+                                </div>
+                            </div>
+
+                            <div className="flex items-center space-x-3 text-xs sm:text-sm">
+                                <div className="bg-jmu-800 p-1 rounded-md border border-jmu-700 flex items-center space-x-1">
+                                    <button 
+                                        onClick={() => setViewMode('grid')}
+                                        className={`px-2.5 py-1 rounded text-xs font-medium transition ${viewMode === 'grid' ? 'bg-amber-400 text-jmu-900 font-bold' : 'text-slate-300 hover:text-white'}`}
+                                        title="Project Cards Grid View"
+                                    >
+                                        <i className="fa-solid fa-grip-vertical mr-1"></i> Cards
+                                    </button>
+                                    <button 
+                                        onClick={() => setViewMode('table')}
+                                        className={`px-2.5 py-1 rounded text-xs font-medium transition ${viewMode === 'table' ? 'bg-amber-400 text-jmu-900 font-bold' : 'text-slate-300 hover:text-white'}`}
+                                        title="Compact Project Matrix View"
+                                    >
+                                        <i className="fa-solid fa-list-check mr-1"></i> Matrix
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </header>
+
+                    {/* Hero Section */}
+                    <div className="bg-gradient-to-b from-jmu-900 via-jmu-800 to-slate-900 text-white py-10 px-4 sm:px-6 lg:px-8 border-b border-slate-700">
+                        <div className="max-w-4xl mx-auto text-center space-y-4">
+                            <div className="inline-flex items-center gap-2 bg-amber-400/10 border border-amber-400/30 text-amber-300 px-3.5 py-1 rounded-full text-xs font-semibold">
+                                <i className="fa-solid fa-award"></i>
+                                <span>Transdisciplinary Experiential Learning Paradigm</span>
+                            </div>
+                            <h2 className="text-3xl sm:text-4xl font-heading font-extrabold text-white tracking-tight leading-tight">
+                                Student Innovation & Applied Project Showcase
+                            </h2>
+                            <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto">
+                                Comprehensive academic project repository capturing student innovation across the Design Your Degree (DYD) curriculum. Explore real-world problem-solving, regional J&K case studies, AI prototypes, and sustainable innovations.
+                            </p>
+                        </div>
+                    </div>
+
+                    {/* Filter & Control Panel */}
+                    <div className="bg-white border-b border-slate-200 sticky top-[61px] z-20 shadow-sm py-4 px-4 sm:px-6 lg:px-8">
+                        <div className="max-w-7xl mx-auto space-y-4">
+                            {/* Search bar */}
+                            <div className="flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between">
+                                <div className="relative flex-1">
+                                    <i className="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                                    <input 
+                                        type="text"
+                                        placeholder="Search by title, major learning, methodology, tech (e.g. EEG, SPSS, Jammu, Doda, Python, Blockchain)..."
+                                        value={searchQuery}
+                                        onChange={(e) => setSearchQuery(e.target.value)}
+                                        className="w-full pl-10 pr-10 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-jmu-700 focus:bg-white text-slate-800 placeholder-slate-400 transition"
+                                    />
+                                    {searchQuery && (
+                                        <button 
+                                            onClick={() => setSearchQuery("")}
+                                            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-sm"
+                                        >
+                                            <i className="fa-solid fa-circle-xmark"></i>
+                                        </button>
+                                    )}
+                                </div>
+                            </div>
+
+                            {/* Secondary Filter Row: Domains */}
+                            <div className="flex flex-wrap items-center gap-2 pt-1">
+                                <span className="text-xs font-bold uppercase tracking-wider text-slate-400 mr-2">Filter Domain:</span>
+
+                                {/* Domain Pills */}
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                    {DOMAINS.map(domain => (
+                                        <button
+                                            key={domain.name}
+                                            onClick={() => setSelectedDomain(domain.name)}
+                                            className={`px-3 py-1 rounded-full text-xs font-medium transition flex items-center gap-1.5 ${
+                                                selectedDomain === domain.name 
+                                                    ? "bg-slate-900 text-white shadow-sm ring-2 ring-slate-400" 
+                                                    : "bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200"
+                                            }`}
+                                        >
+                                            <i className={`fa-solid ${domain.icon} text-[11px]`}></i>
+                                            <span>{domain.name}</span>
+                                        </button>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Main Content Area */}
+                    <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                        {/* Filter Status Bar (Only shown when filters are active, without project counts) */}
+                        {(searchQuery || selectedDomain !== "All Domains") && (
+                            <div className="flex items-center justify-between mb-6 pb-2 border-b border-slate-200 text-sm text-slate-600">
+                                <div className="flex items-center gap-2">
+                                    <span className="text-xs text-jmu-700 bg-jmu-50 px-2.5 py-1 rounded border border-jmu-200 font-medium">
+                                        Filtered View Active
+                                    </span>
+                                </div>
+
+                                <button 
+                                    onClick={() => {
+                                        setSearchQuery("");
+                                        setSelectedDomain("All Domains");
+                                    }}
+                                    className="text-xs text-rose-600 hover:text-rose-800 font-medium flex items-center gap-1"
+                                >
+                                    <i className="fa-solid fa-rotate-left"></i> Reset Filters
+                                </button>
+                            </div>
+                        )}
+
+                        {/* Empty State */}
+                        {filteredProjects.length === 0 && (
+                            <div className="bg-white rounded-xl border border-slate-200 p-12 text-center max-w-lg mx-auto space-y-4 my-8 shadow-sm">
+                                <div className="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center text-slate-400 text-2xl mx-auto">
+                                    <i className="fa-solid fa-folder-open"></i>
+                                </div>
+                                <h3 className="text-lg font-heading font-bold text-slate-800">No Matching Projects</h3>
+                                <p className="text-sm text-slate-500">
+                                    No project matches your current search query or domain selection. Try adjusting your keywords or reset the filters.
+                                </p>
+                                <button 
+                                    onClick={() => {
+                                        setSearchQuery("");
+                                        setSelectedDomain("All Domains");
+                                    }}
+                                    className="px-4 py-2 bg-jmu-800 text-white rounded-lg text-xs font-semibold hover:bg-jmu-900 transition"
+                                >
+                                    Reset Filters
+                                </button>
+                            </div>
+                        )}
+
+                        {/* GRID VIEW */}
+                        {viewMode === 'grid' && filteredProjects.length > 0 && (
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                {filteredProjects.map(project => (
+                                    <div 
+                                        key={project.id}
+                                        onClick={() => setActiveModalProject(project)}
+                                        className="bg-white rounded-xl border border-slate-200 shadow-sm hover:shadow-md hover:border-slate-300 transition duration-200 flex flex-col justify-between overflow-hidden group cursor-pointer"
+                                    >
+                                        <div className="p-5 space-y-3.5">
+                                            {/* Badges & Category Header */}
+                                            <div className="flex flex-wrap items-center justify-between gap-2">
+                                                <span className="bg-slate-100 text-slate-600 border border-slate-200 px-2 py-0.5 rounded text-[10px] font-semibold">
+                                                    {project.domain.split('&')[0].trim()}
+                                                </span>
+
+                                                <span className="text-[11px] font-semibold text-jmu-700 bg-jmu-50 border border-jmu-200 px-2.5 py-0.5 rounded-full">
+                                                    {project.learning}
+                                                </span>
+                                            </div>
+
+                                            {/* Title */}
+                                            <h3 className="text-base font-heading font-bold text-slate-900 group-hover:text-jmu-800 transition line-clamp-2 leading-snug">
+                                                {project.title}
+                                            </h3>
+
+                                            {/* Abstract */}
+                                            <p className="text-xs text-slate-600 line-clamp-3 leading-relaxed">
+                                                {project.abstract}
+                                            </p>
+
+                                            {/* Key Deliverable Snippet */}
+                                            <div className="bg-slate-50 p-2.5 rounded-lg border border-slate-100 text-[11px] text-slate-700 space-y-1">
+                                                <div className="font-semibold text-slate-900 flex items-center gap-1.5">
+                                                    <i className="fa-solid fa-circle-check text-emerald-600"></i> Key Outcome:
+                                                </div>
+                                                <p className="line-clamp-2 text-slate-600 italic">
+                                                    "{project.outcomes[0]}"
+                                                </p>
+                                            </div>
+
+                                            {/* Tech Stack Pills */}
+                                            <div className="flex flex-wrap gap-1 pt-1">
+                                                {project.techStack.slice(0, 3).map((tech, idx) => (
+                                                    <span key={idx} className="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-[10px] font-medium">
+                                                        {tech}
+                                                    </span>
+                                                ))}
+                                                {project.techStack.length > 3 && (
+                                                    <span className="text-[10px] text-slate-400 self-center font-medium">
+                                                        +{project.techStack.length - 3} more
+                                                    </span>
+                                                )}
+                                            </div>
+                                        </div>
+
+                                        {/* Card Footer */}
+                                        <div className="bg-slate-50 px-5 py-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                                            <span className="text-slate-500 text-[11px] font-medium flex items-center gap-1 truncate max-w-[65%]">
+                                                <i className="fa-solid fa-location-dot text-slate-400"></i>
+                                                <span className="truncate">{project.region}</span>
+                                            </span>
+                                            <span className="text-jmu-700 font-bold group-hover:translate-x-1 transition duration-200 flex items-center gap-1">
+                                                View Details <i className="fa-solid fa-arrow-right text-[10px]"></i>
+                                            </span>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        )}
+
+                        {/* MATRIX / TABLE VIEW */}
+                        {viewMode === 'table' && filteredProjects.length > 0 && (
+                            <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                                <div className="overflow-x-auto custom-scrollbar">
+                                    <table className="w-full text-left border-collapse">
+                                        <thead>
+                                            <tr className="bg-slate-900 text-white text-xs font-heading font-semibold uppercase tracking-wider">
+                                                <th className="py-3.5 px-4 min-w-[260px]">Project Title</th>
+                                                <th className="py-3.5 px-4 min-w-[150px]">Major Learning</th>
+                                                <th className="py-3.5 px-4 min-w-[190px]">Domain</th>
+                                                <th className="py-3.5 px-4 min-w-[220px]">Methodology & Tools</th>
+                                                <th className="py-3.5 px-4 min-w-[160px]">Geographical Scope</th>
+                                                <th className="py-3.5 px-4 w-28 text-center">Action</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody className="divide-y divide-slate-200 text-xs text-slate-700">
+                                            {filteredProjects.map((project) => (
+                                                <tr key={project.id} className="hover:bg-slate-50 transition">
+                                                    <td className="py-3 px-4">
+                                                        <div className="font-semibold text-slate-900 text-sm">
+                                                            {project.title}
+                                                        </div>
+                                                        <div className="text-[11px] text-slate-500 mt-0.5 line-clamp-1">{project.abstract}</div>
+                                                    </td>
+                                                    <td className="py-3 px-4">
+                                                        <span className="font-semibold text-jmu-800 bg-jmu-50 border border-jmu-200 px-2 py-0.5 rounded inline-block text-[11px]">
+                                                            {project.learning}
+                                                        </span>
+                                                    </td>
+                                                    <td className="py-3 px-4 font-medium text-slate-800">
+                                                        {project.domain}
+                                                    </td>
+                                                    <td className="py-3 px-4">
+                                                        <div className="line-clamp-1 text-slate-600 font-mono text-[11px]">{project.techStack.join(", ")}</div>
+                                                        <div className="text-[10px] text-slate-400 line-clamp-1 mt-0.5">{project.methodology}</div>
+                                                    </td>
+                                                    <td className="py-3 px-4 text-slate-600">
+                                                        <span className="line-clamp-1 text-[11px]">{project.region}</span>
+                                                    </td>
+                                                    <td className="py-3 px-4 text-center">
+                                                        <button 
+                                                            onClick={() => setActiveModalProject(project)}
+                                                            className="px-3 py-1.5 bg-jmu-800 text-white rounded font-semibold text-[11px] hover:bg-jmu-900 transition shadow-sm"
+                                                        >
+                                                            Details
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                            ))}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        )}
+                    </main>
+
+                    {/* INTERACTIVE PROJECT DETAILS MODAL */}
+                    {activeModalProject && (
+                        <div 
+                            onClick={() => setActiveModalProject(null)}
+                            className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto animate-fade-in"
+                        >
+                            <div 
+                                className="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden my-auto"
+                                onClick={(e) => e.stopPropagation()}
+                            >
+                                {/* Modal Header */}
+                                <div className="bg-slate-900 text-white p-5 sm:p-6 border-b border-slate-800 relative">
+                                    <div className="flex items-start justify-between gap-4">
+                                        <div className="space-y-2 max-w-[85%]">
+                                            <div className="flex flex-wrap items-center gap-2">
+                                                <span className="bg-jmu-700 text-white font-semibold text-[11px] px-2.5 py-0.5 rounded-full">
+                                                    Major Learning: {activeModalProject.learning}
+                                                </span>
+                                                <span className="bg-slate-800 text-slate-300 text-[11px] px-2.5 py-0.5 rounded">
+                                                    {activeModalProject.domain}
+                                                </span>
+                                            </div>
+
+                                            <h2 className="text-xl sm:text-2xl font-heading font-extrabold text-white leading-snug">
+                                                {activeModalProject.title}
+                                            </h2>
+                                        </div>
+
+                                        <button 
+                                            onClick={() => setActiveModalProject(null)}
+                                            className="w-9 h-9 bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 rounded-full flex items-center justify-center text-lg transition"
+                                            title="Close Modal (Esc)"
+                                        >
+                                            <i className="fa-solid fa-xmark"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                {/* Modal Body (Scrollable Project Details) */}
+                                <div className="p-6 sm:p-8 overflow-y-auto custom-scrollbar space-y-6 text-sm text-slate-700 bg-slate-50/50">
+                                    
+                                    {/* Project Overview Bar */}
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                                        <div>
+                                            <span className="text-[11px] uppercase font-bold text-slate-400 tracking-wider block">Domain</span>
+                                            <span className="font-semibold text-slate-900 text-xs">
+                                                {activeModalProject.domain}
+                                            </span>
+                                        </div>
+                                        <div>
+                                            <span className="text-[11px] uppercase font-bold text-slate-400 tracking-wider block">Geographical Scope</span>
+                                            <span className="font-semibold text-slate-900 text-xs flex items-center gap-1">
+                                                <i className="fa-solid fa-map-pin text-rose-500"></i> {activeModalProject.region}
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    {/* Executive Summary */}
+                                    <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-2">
+                                        <h3 className="text-xs font-bold uppercase tracking-wider text-jmu-800 flex items-center gap-2">
+                                            <i className="fa-solid fa-align-left text-jmu-700"></i> Project Summary
+                                        </h3>
+                                        <p className="text-slate-800 leading-relaxed font-medium">
+                                            {activeModalProject.abstract}
+                                        </p>
+                                    </div>
+
+                                    {/* Problem Statement & Context */}
+                                    <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-2">
+                                        <h3 className="text-xs font-bold uppercase tracking-wider text-jmu-800 flex items-center gap-2">
+                                            <i className="fa-solid fa-triangle-exclamation text-amber-600"></i> Problem Statement & Context
+                                        </h3>
+                                        <p className="text-slate-700 leading-relaxed">
+                                            {activeModalProject.problem}
+                                        </p>
+                                    </div>
+
+                                    {/* Methodology & Execution */}
+                                    <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-2">
+                                        <h3 className="text-xs font-bold uppercase tracking-wider text-jmu-800 flex items-center gap-2">
+                                            <i className="fa-solid fa-diagram-project text-indigo-600"></i> Methodology & Execution Framework
+                                        </h3>
+                                        <p className="text-slate-700 leading-relaxed">
+                                            {activeModalProject.methodology}
+                                        </p>
+                                    </div>
+
+                                    {/* Tools & Frameworks */}
+                                    <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                                        <h3 className="text-xs font-bold uppercase tracking-wider text-jmu-800 flex items-center gap-2">
+                                            <i className="fa-solid fa-gears text-teal-600"></i> Tools, Algorithms & Frameworks Employed
+                                        </h3>
+                                        <div className="flex flex-wrap gap-2">
+                                            {activeModalProject.techStack.map((tool, index) => (
+                                                <span key={index} className="bg-slate-100 border border-slate-300 text-slate-800 font-semibold px-3 py-1 rounded-lg text-xs flex items-center gap-1.5">
+                                                    <i className="fa-solid fa-code-commit text-jmu-700 text-[10px]"></i> {tool}
+                                                </span>
+                                            ))}
+                                        </div>
+                                    </div>
+
+                                    {/* Key Outcomes & Deliverables */}
+                                    <div className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                                        <h3 className="text-xs font-bold uppercase tracking-wider text-jmu-800 flex items-center gap-2">
+                                            <i className="fa-solid fa-square-check text-emerald-600"></i> Concrete Outcomes, Prototypes & Key Deliverables
+                                        </h3>
+                                        <ul className="space-y-2 text-slate-700">
+                                            {activeModalProject.outcomes.map((outcome, idx) => (
+                                                <li key={idx} className="flex items-start gap-2.5 bg-emerald-50/50 p-2.5 rounded-lg border border-emerald-100">
+                                                    <i className="fa-solid fa-circle-arrow-right text-emerald-600 mt-0.5 text-xs"></i>
+                                                    <span className="leading-relaxed font-medium">{outcome}</span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+
+                                </div>
+
+                                {/* Modal Footer with Prev/Next Navigation */}
+                                <div className="bg-white px-6 py-4 border-t border-slate-200 flex items-center justify-end gap-2">
+                                    <button 
+                                        onClick={handlePrevModal}
+                                        disabled={currentModalIndex <= 0}
+                                        className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition ${
+                                            currentModalIndex <= 0 
+                                                ? "bg-slate-100 text-slate-400 cursor-not-allowed" 
+                                                : "bg-slate-100 text-slate-800 hover:bg-slate-200 border border-slate-300"
+                                        }`}
+                                    >
+                                        <i className="fa-solid fa-chevron-left text-[10px]"></i> Previous Project
+                                    </button>
+
+                                    <button 
+                                        onClick={handleNextModal}
+                                        disabled={currentModalIndex >= filteredProjects.length - 1}
+                                        className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition ${
+                                            currentModalIndex >= filteredProjects.length - 1 
+                                                ? "bg-slate-100 text-slate-400 cursor-not-allowed" 
+                                                : "bg-jmu-800 text-white hover:bg-jmu-900"
+                                        }`}
+                                    >
+                                        Next Project <i className="fa-solid fa-chevron-right text-[10px]"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+
+                    {/* App Footer */}
+                    <footer className="bg-slate-900 text-slate-400 border-t border-slate-800 py-8 px-4 text-center text-xs space-y-2">
+                        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+                            <div className="flex items-center space-x-2">
+                                <span className="font-heading font-bold text-white text-sm">University of Jammu</span>
+                                <span className="text-slate-600">•</span>
+                                <span>Design Your Degree (DYD) Showcase</span>
+                            </div>
+                            <div>
+                                Student Innovation & Applied Project Repository
+                            </div>
+                        </div>
+                    </footer>
+                </div>
+            );
+        }
+
+        // Mount React Application
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+</body>
+</html>
