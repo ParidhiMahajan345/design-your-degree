@@ -2,13 +2,17 @@ const nodemailer = require("nodemailer");
 require("dotenv").config();
 
 console.log("ENV CHECK:", process.env.SMTP_USER);
+
+const SMTP_USER = process.env.SMTP_USER;
+const SMTP_PASS = process.env.SMTP_PASS;
+
 // 📧 Create transporter
-// Note: You must provide your own SMTP credentials in .env
+// Note: You can provide your own SMTP credentials in .env (SMTP_USER, SMTP_PASS)
 const transporter = nodemailer.createTransport({
   service: "gmail",
   auth: {
-    user: process.env.SMTP_USER,
-    pass: process.env.SMTP_PASS,
+    user: SMTP_USER,
+    pass: SMTP_PASS,
   },
 });
 
@@ -21,9 +25,6 @@ transporter.verify(function (error, success) {
   }
 });
 
-
-
-
 /**
  * Send approval email to candidate
  * @param {string} to - Candidate email
@@ -33,13 +34,13 @@ const sendApprovalEmail = async (to, name) => {
   try {
     console.log(`📡 Attempting to send approval email to: ${to}`);
     const info = await transporter.sendMail({
-      from: `"Cosmic Gateway Admins" <${process.env.SMTP_USER}>`,
+      from: `"Team Design Your Degree" <${SMTP_USER}>`,
       to,
       subject: "Profile Approved 🎉",
 
       html: `
         <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
-          <h2 style="color: #6366f1;">Welcome to Cosmic Gateway!</h2>
+          <h2 style="color: #6366f1;">Welcome to Design Your Degree!</h2>
           <p>Hi <strong>${name}</strong>,</p>
           <p>We are excited to inform you that your profile has been <strong>approved</strong> by our administration team.</p>
           <p>You can now log in to access your dashboard and explore all the features of academic portal.</p>
@@ -49,7 +50,7 @@ const sendApprovalEmail = async (to, name) => {
                Login to Dashboard
             </a>
           </div>
-          <p>Best regards,<br>The Cosmic Gateway Team</p>
+          <p>Best regards,<br>Team Design Your Degree</p>
         </div>
       `,
     });
@@ -71,7 +72,7 @@ const sendRejectionEmail = async (to, name, remarks) => {
   try {
     console.log(`📡 Attempting to send rejection email to: ${to}`);
     const info = await transporter.sendMail({
-      from: `"Cosmic Gateway Admins" <${process.env.SMTP_USER}>`,
+      from: `"Team Design Your Degree" <${SMTP_USER}>`,
       to,
       subject: "Action Required: Profile Status Update ⚠️",
 
@@ -79,7 +80,7 @@ const sendRejectionEmail = async (to, name, remarks) => {
         <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
           <h2 style="color: #ef4444;">Status Update Regarding Your Profile</h2>
           <p>Hi <strong>${name}</strong>,</p>
-          <p>Thank you for your interest in the Cosmic Gateway academic portal.</p>
+          <p>Thank you for your interest in the Design Your Degree academic portal.</p>
           <p>After reviewing your profile, our administration team has decided not to approve it at this time.</p>
           
           <div style="background-color: #fef2f2; border-left: 4px solid #ef4444; padding: 15px; margin: 20px 0;">
@@ -96,7 +97,7 @@ const sendRejectionEmail = async (to, name, remarks) => {
             </a>
           </div>
           <p>If you have any questions, please reply to this email.</p>
-          <p>Best regards,<br>The Cosmic Gateway Team</p>
+          <p>Best regards,<br>Team Design Your Degree</p>
         </div>
       `,
     });
@@ -114,10 +115,10 @@ const sendRejectionEmail = async (to, name, remarks) => {
  */
 const sendAdminNewUserAuthNotification = async (userData) => {
   try {
-    const adminEmail = "alpha.bravo1729@gmail.com";
+    const adminEmail = process.env.ADMIN_ALERT_EMAIL || SMTP_USER;
     console.log(`📡 Attempting to send ADMIN ALERT to: ${adminEmail} for user: ${userData.email}`);
     const info = await transporter.sendMail({
-      from: `"Cosmic Gateway System" <${process.env.SMTP_USER}>`,
+      from: `"Team Design Your Degree" <${SMTP_USER}>`,
       to: adminEmail,
       subject: "New User Registration Alert 🚨",
 
@@ -140,7 +141,7 @@ const sendAdminNewUserAuthNotification = async (userData) => {
                Go to Admin Panel
             </a>
           </div>
-          <p>This is an automated system notification.</p>
+          <p>This is an automated notification from Team Design Your Degree.</p>
         </div>
       `,
     });
@@ -152,10 +153,69 @@ const sendAdminNewUserAuthNotification = async (userData) => {
   }
 };
 
+/**
+ * Send welcome & credentials email to newly created account
+ * @param {string} to - Candidate email
+ * @param {string} name - Candidate name
+ * @param {string} password - Generated password
+ * @param {string} customLoginUrl - Optional custom URL
+ */
+const sendAccountCreatedEmail = async (to, name, password, customPortalUrl) => {
+  try {
+    const baseUrl = (process.env.CLIENT_URL || "https://dyd-web.vercel.app").replace(/\/+$/, "");
+    const portalUrl = customPortalUrl || baseUrl;
+    console.log(`📡 Sending account credentials email to: ${to}`);
+    const info = await transporter.sendMail({
+      from: `"Team Design Your Degree" <${SMTP_USER}>`,
+      to,
+      subject: "Your Account Credentials - Design Your Degree 🎓",
+      html: `
+        <div style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; border: 1px solid #e0e7ff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);">
+          <div style="background-color: #6366f1; padding: 24px; text-align: center; color: white;">
+            <h1 style="margin: 0; font-size: 24px;">Welcome to Design Your Degree</h1>
+            <p style="margin: 8px 0 0 0; opacity: 0.9; font-size: 14px;">Your student account is now active</p>
+          </div>
+          
+          <div style="padding: 24px 28px;">
+            <p style="font-size: 16px;">Hi <strong>${name}</strong>,</p>
+            <p style="color: #4b5563;">Your account on the <strong>Design Your Degree</strong> academic portal has been successfully created. You can use the credentials below to log in, access your dashboard, and update your profile information.</p>
+            
+            <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 18px; margin: 20px 0;">
+              <h3 style="margin: 0 0 12px 0; color: #1e293b; font-size: 15px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px;">🔑 Your Login Credentials</h3>
+              <p style="margin: 6px 0; font-size: 14px;"><strong>Portal URL:</strong> <a href="${portalUrl}" style="color: #6366f1;">${portalUrl}</a></p>
+              <p style="margin: 6px 0; font-size: 14px;"><strong>Login Email:</strong> <span style="font-family: monospace; background: #e0e7ff; color: #3730a3; padding: 2px 6px; border-radius: 4px; font-weight: bold;">${to}</span></p>
+              <p style="margin: 6px 0; font-size: 14px;"><strong>Password:</strong> <span style="font-family: monospace; background: #e0e7ff; color: #3730a3; padding: 2px 6px; border-radius: 4px; font-weight: bold;">${password}</span></p>
+            </div>
+
+            <div style="text-align: center; margin: 28px 0;">
+              <a href="${portalUrl}" 
+                 style="background-color: #6366f1; color: white; padding: 14px 32px; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 15px; display: inline-block;">
+                 Open DYD Portal
+              </a>
+            </div>
+
+            <div style="background-color: #eff6ff; border-left: 4px solid #3b82f6; padding: 12px 16px; margin: 20px 0; border-radius: 4px;">
+              <p style="margin: 0; font-size: 13px; color: #1e40af;">
+                📌 <strong>Next Steps:</strong> Once you visit the portal, please log in and review/update your academic records, contact info, and skills from your dashboard.
+              </p>
+            </div>
+
+            <p style="margin-top: 24px; font-size: 14px; color: #6b7280;">Best regards,<br><strong>Team Design Your Degree</strong><br>University of Jammu</p>
+          </div>
+        </div>
+      `,
+    });
+    console.log("📧 Account credentials email sent successfully:", info.messageId);
+    return true;
+  } catch (error) {
+    console.error("❌ Error sending account credentials email:", error);
+    return false;
+  }
+};
 
 module.exports = { 
   sendApprovalEmail, 
   sendRejectionEmail, 
-  sendAdminNewUserAuthNotification 
+  sendAdminNewUserAuthNotification,
+  sendAccountCreatedEmail
 };
-
