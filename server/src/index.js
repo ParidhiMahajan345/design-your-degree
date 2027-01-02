@@ -10,7 +10,24 @@ import broadcastRoutes from "./routes/broadcasts.js";
 
 const app = express();
 
-app.use(cors({ origin: process.env.CLIENT_ORIGIN || "*" }));
+// CLIENT_ORIGIN can be one origin or a comma-separated list, e.g.
+// https://paridhimahajan345.github.io,http://localhost:5173
+const allowedOrigins = (process.env.CLIENT_ORIGIN || "*")
+  .split(",")
+  .map((o) => o.trim().replace(/\/+$/, ""))
+  .filter(Boolean);
+
+app.use(
+  cors({
+    origin: allowedOrigins.includes("*")
+      ? "*"
+      : (origin, callback) => {
+          // allow tools with no Origin header (curl, health checks) and listed origins
+          if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+          return callback(null, false);
+        },
+  })
+);
 app.use(express.json());
 
 app.get("/api/health", (req, res) => res.json({ ok: true }));

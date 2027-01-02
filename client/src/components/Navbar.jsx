@@ -18,6 +18,9 @@ export default function Navbar() {
           DYD
         </Link>
         <nav className="flex items-center gap-6 text-sm font-medium text-slate">
+          <a href="../index.html" className="hover:text-ink transition-colors focus-ring rounded">
+            ← DYD website
+          </a>
           {user ? (
             <>
               <Link
