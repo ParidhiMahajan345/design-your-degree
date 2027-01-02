@@ -2775,5 +2775,42 @@ window.addEventListener('resize',fit);
 fit();
 })();
 </script>
+<style id="fluid-all">
+@media(min-width:769px){
+  .nav-inner{overflow:visible!important;justify-content:center!important;max-width:100%!important;padding:0 8px!important}
+  .nav-list{flex-wrap:wrap;justify-content:center;row-gap:4px}
+  .nav-list>li>a{padding:12px clamp(7px,.8vw,18px)!important;font-size:clamp(12px,.9vw,14px)!important}
+  .nav-list>li.nav-achv{padding:4px!important}
+  .nav-list>li.nav-achv>a{padding:7px clamp(10px,1vw,20px)!important}
+  .nav-list .achv-text{font-size:clamp(11.5px,.85vw,13.5px)!important}
+  .nav-list>li.sub-open>.dropdown{display:block}
+}
+@media(min-width:769px) and (max-width:1500px){
+  .header{flex-wrap:nowrap!important;gap:12px!important;padding:12px 16px!important}
+  .header-left{flex:0 1 32%!important;min-width:0;gap:10px!important}
+  .logo-img-wrap{width:clamp(56px,7vw,100px)!important;height:clamp(56px,7vw,100px)!important}
+  .logo-brand{font-size:clamp(16px,1.7vw,23px)!important}
+  .header-center{order:0!important;flex:1 1 0!important;min-width:0;padding:0!important}
+  .tagline-main{font-size:clamp(19px,2.2vw,32px)!important}
+  .search-wrap{flex:0 0 clamp(240px,25vw,300px)!important;width:clamp(240px,25vw,300px)!important;margin-left:0!important;flex-direction:row!important;flex-wrap:wrap;justify-content:center;gap:8px!important}
+}
+@media(max-width:1500px){
+  .search-wrap .ivm-wrap{display:flex!important;position:static!important;width:76px!important;flex:0 0 76px;padding:4px!important}
+  .search-wrap .ivm-wrap img{width:100%!important}
+  .search-wrap .explore360-btn{flex:1 1 0;min-width:0}
+  .search-wrap .e360-face{white-space:normal;padding:7px 8px}
+  .search-wrap .e360-dyd{font-size:13px}
+  .search-wrap .search-pane{flex:0 0 100%}
+}
+@media(max-width:768px){
+  .header{flex-direction:column!important}
+  .header-left{justify-content:center}
+  .header-center{order:0!important}
+  .tagline-main{font-size:clamp(20px,6vw,30px)!important}
+  .search-wrap{width:100%!important;max-width:440px;flex:0 0 auto!important;margin-left:0!important;flex-direction:row!important;flex-wrap:wrap;justify-content:center}
+  .top-bar{align-items:center!important}
+  .dyd-intro-text{text-align:left!important}
+}
+</style>
 </body>
 </html>
