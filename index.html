@@ -1055,6 +1055,7 @@ img{max-width:100%;}
 @media(prefers-reduced-motion:reduce){.ivm-wrap{animation:none}}
 </style>
 <style id="logo-small">.ivm-wrap{width:96px!important;padding:5px 6px!important;gap:3px!important;border-radius:11px!important;top:10px!important}.ivm-wrap b{font-size:8px!important;padding:1px 6px!important}@media(min-width:1101px){.search-wrap{margin-left:118px!important}}</style>
+<style id="no-counter">.hero-counter{display:none!important}</style>
 </head>
 <body>
 <!-- PRAGATI 2.0 POPUP -->
@@ -1109,7 +1110,7 @@ img{max-width:100%;}
   var ov=document.getElementById('pgOverlay');
   function $(i){return document.getElementById(i);}
   function close(){ov.classList.remove('show');}
-  window.addEventListener('load',function(){setTimeout(function(){try{if(localStorage.getItem('pragatiSeen'))return;localStorage.setItem('pragatiSeen','1');}catch(e){}ov.classList.add('show');},600);});
+  window.addEventListener('load',function(){setTimeout(function(){try{var nav=performance.getEntriesByType('navigation')[0];if(sessionStorage.getItem('pragatiSeen')&&!(nav&&nav.type==='reload'))return;sessionStorage.setItem('pragatiSeen','1');}catch(e){}ov.classList.add('show');},600);});
   $('pgClose').onclick=close;
   ov.addEventListener('click',function(e){if(e.target===ov)close();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
