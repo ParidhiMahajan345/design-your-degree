@@ -1109,7 +1109,7 @@ img{max-width:100%;}
   var ov=document.getElementById('pgOverlay');
   function $(i){return document.getElementById(i);}
   function close(){ov.classList.remove('show');}
-  window.addEventListener('load',function(){setTimeout(function(){ov.classList.add('show');},600);});
+  window.addEventListener('load',function(){setTimeout(function(){try{if(localStorage.getItem('pragatiSeen'))return;localStorage.setItem('pragatiSeen','1');}catch(e){}ov.classList.add('show');},600);});
   $('pgClose').onclick=close;
   ov.addEventListener('click',function(e){if(e.target===ov)close();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
