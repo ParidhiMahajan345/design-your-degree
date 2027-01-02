@@ -1056,6 +1056,7 @@ img{max-width:100%;}
 </style>
 <style id="logo-small">.ivm-wrap{width:96px!important;padding:5px 6px!important;gap:3px!important;border-radius:11px!important;top:10px!important}.ivm-wrap b{font-size:8px!important;padding:1px 6px!important}@media(min-width:1101px){.search-wrap{margin-left:118px!important}}</style>
 <style id="no-counter">.hero-counter{display:none!important}</style>
+<style id="saathi-kid">.disha-btn-face .saathi-owl{width:62px;height:62px;display:block}.disha-avatar .saathi-owl{width:38px;height:38px;display:block}@media(max-width:768px){.disha-btn-face .saathi-owl{width:50px;height:50px}}</style>
 </head>
 <body>
 <!-- PRAGATI 2.0 POPUP -->
@@ -2105,28 +2106,28 @@ img{max-width:100%;}
     </div>
 <!-- DISHA — Floating Voice Assistant -->
 <div class="disha-wrap" id="dishaWrap">
-  <div class="disha-label" id="dishaLabel">DISHA BOT</div>
-  <div class="disha-btn" id="dishaBtn" title="Ask DISHA">
+  <div class="disha-label" id="dishaLabel">DYD SAATHI</div>
+  <div class="disha-btn" id="dishaBtn" title="Ask DYD Saathi">
     <div class="disha-btn-ring"></div>
-    <div class="disha-btn-face">🤖</div>
+    <div class="disha-btn-face"><svg class="saathi-owl" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#fff"/><circle cx="32" cy="32" r="28" fill="#ffd54a"/><path d="M13 55Q16 43 32 43T51 55Q43 60 32 60T13 55Z" fill="#000080"/><path d="M26 44L32 52L38 44Z" fill="#fff"/><circle cx="32" cy="31" r="15" fill="#f2c29b"/><path d="M16 33Q13 14 32 15T48 33Q44 24 38 22Q30 28 18 27Z" fill="#3a2418"/><circle cx="26" cy="32" r="2.4" fill="#1b1b2f"/><circle cx="38" cy="32" r="2.4" fill="#1b1b2f"/><circle cx="22" cy="37" r="2.5" fill="#f28b82"/><circle cx="42" cy="37" r="2.5" fill="#f28b82"/><path d="M26 38Q32 45 38 38Z" fill="#8b1a1a"/><path d="M32 5L53 14L32 22L11 14Z" fill="#14143c"/><path d="M48 16V27" stroke="#14143c" stroke-width="2"/><circle cx="48" cy="28" r="3" fill="#c8102e"/></svg></div>
     <div class="disha-mic-dot" id="dishaMicDot"></div>
   </div>
 </div>
 <div class="disha-panel" id="dishaPanel">
   <div class="disha-head">
-    <div class="disha-avatar">🤖</div>
+    <div class="disha-avatar"><svg class="saathi-owl" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#fff"/><circle cx="32" cy="32" r="28" fill="#ffd54a"/><path d="M13 55Q16 43 32 43T51 55Q43 60 32 60T13 55Z" fill="#000080"/><path d="M26 44L32 52L38 44Z" fill="#fff"/><circle cx="32" cy="31" r="15" fill="#f2c29b"/><path d="M16 33Q13 14 32 15T48 33Q44 24 38 22Q30 28 18 27Z" fill="#3a2418"/><circle cx="26" cy="32" r="2.4" fill="#1b1b2f"/><circle cx="38" cy="32" r="2.4" fill="#1b1b2f"/><circle cx="22" cy="37" r="2.5" fill="#f28b82"/><circle cx="42" cy="37" r="2.5" fill="#f28b82"/><path d="M26 38Q32 45 38 38Z" fill="#8b1a1a"/><path d="M32 5L53 14L32 22L11 14Z" fill="#14143c"/><path d="M48 16V27" stroke="#14143c" stroke-width="2"/><circle cx="48" cy="28" r="3" fill="#c8102e"/></svg></div>
     <div class="disha-head-text">
-      <div class="disha-name">DISHA</div>
+      <div class="disha-name">DYD Saathi</div>
       <div class="disha-sub">Your DYD Guide · say or type anything</div>
     </div>
     <button class="disha-close" onclick="dishaToggle(false)">✕</button>
   </div>
   <div class="disha-chat" id="dishaChat">
-    <div class="disha-msg bot">Hii! I'm DISHA 👋 Ask me about admissions, programmes, faculty, achievements — I'll take you straight there.</div>
+    <div class="disha-msg bot">Hii! I'm DYD Saathi 👋 Ask me about admissions, programmes, faculty, achievements — I'll take you straight there.</div>
   </div>
   <div class="disha-input-row">
     <button class="disha-mic-btn" id="dishaMicBtn" title="Speak">🎤</button>
-    <input type="text" id="dishaInput" placeholder="Ask DISHA anything…" autocomplete="off"/>
+    <input type="text" id="dishaInput" placeholder="Ask DYD Saathi anything…" autocomplete="off"/>
     <button class="disha-send-btn" id="dishaSendBtn">➤</button>
   </div>
 </div>
@@ -2451,7 +2452,7 @@ function dishaSpeak(text, onDone){
 }
 
 /* ---- UNIVERSAL SMART MATCHER — understands any full sentence ---- */
-const DISHA_STOPWORDS = new Set(['hii','hi','hello','hey','disha','can','u','you','please','pls',
+const DISHA_STOPWORDS = new Set(['hii','hi','hello','hey','disha','saathi','can','u','you','please','pls',
   'take','me','to','the','a','an','of','for','is','are','my','i','want','wanna','show','go',
   'give','tell','about','plz','kindly','would','could','like','need','know','info','information',
   'help','how','may','will','what','and']);
